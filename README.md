@@ -11,8 +11,8 @@ Launchpad token di X Layer. Satu transaksi membuat token, membuka pool Uniswap v
 ## Mengganti brand
 
 - Nama, ticker, link sosial: `web/src/config.ts`
-- Logo: `web/public/`: `emblem.svg` (logo utama), `logo-1024.png` (untuk X/Telegram), `logo.svg` (ikon kecil), `head.svg` (header), `mascot.svg` (ketapel); huruf 起飞: `web/src/Hanzi.tsx`
-- Warna: baris pertama `web/src/styles.css`
+- Logo: `web/logo.py` membuat semua versinya (`logo.svg`, `logo-square.svg`, `mark-white.svg`, `mark-black.svg` di `web/public/`). Untuk X/Telegram pakai `logo-1024.png`. Huruf 起飞 ada di `web/src/Hanzi.tsx`
+- Warna: dua baris pertama `web/src/styles.css`
 - Teks Inggris dan Mandarin: berpasangan dalam `tr('English', '中文')` di `web/src`
 - Judul tab: `web/index.html`
 

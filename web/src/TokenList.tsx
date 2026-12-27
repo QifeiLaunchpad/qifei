@@ -52,7 +52,7 @@ export function TokenList({ limit, search }: { limit?: number; search?: boolean 
             </tr>) })}</tbody>
         </table></div>
       ) : <div className="empty">
-        {failed && !data ? tr('Could not reach X Layer. Retrying…', '无法连接 X Layer，正在重试…') : !data ? tr('Loading tokens…', '正在加载代币…') : term || sort === 'Pays holders' ? tr('No tokens match.', '没有符合条件的代币。') : <><p>{tr('Nothing in the air yet.', '还没有代币起飞。')}</p><Link className="btn" to="/launch">{tr('Launch the first token', '发行第一个代币')}</Link></>}
+        {failed && !data ? tr('Could not reach X Layer. Retrying…', '无法连接 X Layer，正在重试…') : !data ? tr('Loading tokens…', '正在加载代币…') : term || sort === 'Pays holders' ? tr('No tokens match.', '没有符合条件的代币。') : <><p>{tr('No tokens yet.', '还没有代币起飞。')}</p><Link className="btn" to="/launch">{tr('Launch the first token', '发行第一个代币')}</Link></>}
       </div>}
     </>
   )

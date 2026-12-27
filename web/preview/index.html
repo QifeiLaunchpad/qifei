@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>起飞 Qifei launchpad preview</title>
-<meta name="claude:search" content="Clickable preview of a crypto token launchpad for X Layer. Browse sample tokens, launch one, buy and sell with a practice wallet, claim rewards and run the flywheel. English and Chinese. Sky blue and orange look with a pilot pig you fire from a slingshot. All data is simulated.">
+<meta name="claude:search" content="Clickable preview of a crypto token launchpad for X Layer. Browse sample tokens, launch one, buy and sell with a practice wallet, claim rewards and run the flywheel. English and Chinese. Dark, minimal look with an orange accent. All data is simulated.">
 <script>
 try{localStorage.x}catch{Object.defineProperty(window,'localStorage',{value:{removeItem(k){delete this[k]}}})}
-if(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'
+if(!document.documentElement.dataset.theme&&localStorage.theme!=='light')document.documentElement.dataset.theme='dark'
 </script>
 </head>
 <body><div id="root"></div><script type="module" src="./main.tsx"></script></body>

@@ -1,7 +1,7 @@
 import './simulate'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
-import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/figtree'
 import '@fontsource/spline-sans-mono/400.css'
 import '@fontsource/spline-sans-mono/600.css'
 import '../src/styles.css'

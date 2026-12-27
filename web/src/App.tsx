@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { formatEther } from 'viem'
 import { BRAND, chain, DEPLOYED } from './config'
 import { fmt, short } from './lib'
+import { Mark } from './Mark'
 import { Hanzi } from './Hanzi'
 import { getLang, setLang, useTr } from './i18n'
 import { useWallet } from './wallet'
@@ -30,7 +31,7 @@ export function App() {
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand"><img src={`${import.meta.env.BASE_URL}head.svg`} alt="" width={44} height={44} /><Hanzi height={25} /><span className="py">{BRAND.name.toLowerCase()}</span></Link>
+        <Link to="/" className="brand"><Mark size={32} /><span>{BRAND.name.toLowerCase()}</span><Hanzi height={19} /></Link>
         <nav aria-label="Main">{NAV.map(([to, en, zh]) => <NavLink key={to} to={to}>{tr(en, zh)}</NavLink>)}</nav>
         <div className="top-r">
           <div className="lang" role="group" aria-label="Language / 语言">{([['en', 'EN'], ['zh', '中文']] as const).map(([k, n]) => <button key={k} lang={k} aria-pressed={getLang() === k} onClick={() => setLang(k)}>{n}</button>)}</div>
@@ -55,7 +56,7 @@ export function App() {
             <Route path="/flywheel" element={<Flywheel />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/docs" element={<Docs />} />
-            <Route path="*" element={<div className="page narrow"><h1>{tr('Overshot', '飞过头了')}</h1><p>{tr('There is no page here.', '这里没有页面。')}</p><Link className="btn" to="/">{tr('Back to the start', '返回首页')}</Link></div>} />
+            <Route path="*" element={<div className="page narrow"><h1>{tr('Page not found', '页面不存在')}</h1><p>{tr('This address does not lead anywhere.', '这里没有页面。')}</p><Link className="btn" to="/">{tr('Back to the start', '返回首页')}</Link></div>} />
           </Routes>
         </Suspense>
       </main>
