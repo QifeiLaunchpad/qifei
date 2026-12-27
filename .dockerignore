@@ -2,4 +2,5 @@
 !indexer/package.json
 !indexer/package-lock.json
 !indexer/index.mjs
+!indexer/flywheel.mjs
 !contracts/deployments/196.json
