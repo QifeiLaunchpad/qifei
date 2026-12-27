@@ -74,7 +74,7 @@ X Layer，链 ID 196：
 
    通过环境变量配置：`RPC_URL`、`CHUNK`（每次日志请求的区块上限）、`PORT`、`DB`、`CORS_ORIGIN`。请通过 HTTPS 对外提供服务。
 
-   根目录中的 `Dockerfile` 和 `railway.json` 可在 Railway 或任意 Docker 主机上运行同一索引器。请将数据卷挂载到 `/data`。
+   根目录中的 `Dockerfile` 和 `railway.json` 可在 Railway 或任意 Docker 主机上运行同一索引器。请将数据卷挂载到 `/data`。费用累积到 0.1 OKB 时它还会自动执行飞轮（`FLYWHEEL_MIN` 可调整金额，`FLYWHEEL=0` 可关闭）。它会自行生成钱包，地址见 `/health`，由所有者在网站“飞轮”页面开启。
 
 6. 将 `web/.env.example` 复制为 `web/.env.local`，填入第 4 步的合约地址和索引器网址，然后构建。地址留空时将使用上方的线上合约：
 

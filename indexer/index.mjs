@@ -2,7 +2,9 @@
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync } from 'node:fs'
 import http from 'node:http'
+import path from 'node:path'
 import { createPublicClient, http as rpc, parseAbi } from 'viem'
+import { flywheelRobot } from './flywheel.mjs'
 
 const env = process.env
 const dep = JSON.parse(readFileSync(env.DEPLOYMENT ?? '../contracts/deployments/196.json', 'utf8'))
@@ -89,6 +91,11 @@ async function loop() {
   setTimeout(loop, POLL)
 }
 
+// The robot's wallet must outlive a redeploy, so without a volume it stays off.
+const dir = path.dirname(path.resolve(env.DB ?? '.')), mount = env.RAILWAY_VOLUME_MOUNT_PATH
+const durable = !env.RAILWAY_ENVIRONMENT_ID || (!!mount && !path.relative(mount, dir).startsWith('..'))
+const robot = env.FLYWHEEL === '1' && durable ? flywheelRobot({ rpc: RPC, dep, dir, min: env.FLYWHEEL_MIN }) : null
+
 let okbUsd = null
 async function usd() {
   try {
@@ -132,7 +139,7 @@ const routes = {
     }
     return out.slice(-1000)
   },
-  health: () => ({ ok: true, nextBlock: q.get.get('next')?.v ?? null }),
+  health: () => ({ ok: true, nextBlock: q.get.get('next')?.v ?? null, durable, flywheel: robot?.state ?? null }),
 }
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x')
@@ -143,6 +150,6 @@ http.createServer((req, res) => {
   try { res.end(JSON.stringify(ok ? routes[name](lower(arg), url) : { error: 'not found' })) }
   catch (e) { console.error(e); res.end('{"error":"internal"}') }
 }).listen(PORT, () => console.log(`indexer on :${PORT}, chain ${dep.chainId}`))
-usd(); setInterval(usd, 60_000); loop()
+usd(); setInterval(usd, 60_000); loop(); robot?.start()
 // Node ignores SIGTERM when it is a container's main process, so stop on it here.
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { db.close(); process.exit(0) })

@@ -32,7 +32,7 @@ export const hookAbi = parseAbi([
 export const flyAbi = parseAbi([
   'function pending() view returns (uint256)', 'function mainToken() view returns (address)', 'function keeper() view returns (address)',
   'function cycles() view returns (uint256)', 'function totalBuyback() view returns (uint256)', 'function totalBurned() view returns (uint256)',
-  'function totalToHolders() view returns (uint256)', 'function totalToTreasury() view returns (uint256)', 'function execute(uint256 minBurn)',
+  'function totalToHolders() view returns (uint256)', 'function totalToTreasury() view returns (uint256)', 'function execute(uint256 minBurn)', 'function owner() view returns (address)', 'function setKeeper(address k)',
 ])
 
 export const SUPPLY = 1e9

@@ -74,7 +74,7 @@ You need [Foundry](https://getfoundry.sh), Node 22.13+ and a wallet with OKB for
 
    Settings are environment variables: `RPC_URL`, `CHUNK` (block limit per log request), `PORT`, `DB`, `CORS_ORIGIN`. Put it behind HTTPS.
 
-   The `Dockerfile` and `railway.json` in the root run the same indexer on Railway or any Docker host. Mount a volume at `/data`.
+   The `Dockerfile` and `railway.json` in the root run the same indexer on Railway or any Docker host. Mount a volume at `/data`. There it also runs the flywheel once 0.1 OKB of fees has collected (`FLYWHEEL_MIN`; `FLYWHEEL=0` turns it off). It makes its own wallet, shown at `/health`. The owner switches it on from the site's Flywheel page.
 
 6. Copy `web/.env.example` to `web/.env.local`, fill in the addresses from step 4 and the indexer URL, then build. Addresses left empty point to the live contracts above:
 
