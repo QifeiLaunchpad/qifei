@@ -5,7 +5,7 @@ export const BRAND = {
   name: 'Qifei',
   hanzi: '起飞',
   ticker: 'QIFEI',
-  x: '', // e.g. https://x.com/yourhandle. Links show up once filled in.
+  x: 'https://x.com/qifeipadfun', // Links show up once filled in.
   telegram: '',
 }
 

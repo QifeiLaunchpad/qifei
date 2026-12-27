@@ -4,6 +4,8 @@
 
 [English](README.md) | **简体中文**
 
+[官网](https://www.qifeipad.fun) · [X @qifeipadfun](https://x.com/qifeipadfun)
+
 X Layer 上的代币发射平台。一笔交易即可创建代币、开设与 OKB 配对的 Uniswap v4 池子，并锁定全部流动性。
 
 > 合约尚未经过审计。请只投入您能承受损失的资金。

@@ -4,6 +4,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[Website](https://www.qifeipad.fun) · [X @qifeipadfun](https://x.com/qifeipadfun)
+
 A token launchpad on X Layer. One transaction creates a token, opens a Uniswap v4 pool against OKB and locks all of the liquidity.
 
 > The contracts have not been audited. Only use money you can afford to lose.
