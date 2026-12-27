@@ -1,88 +1,94 @@
-# 起飞 Qifei
+<img src="web/public/logo.svg" width="88" alt="Qifei logo">
 
-Launchpad token di X Layer. Satu transaksi membuat token, membuka pool Uniswap v4 terhadap OKB, dan mengunci seluruh likuiditas.
+# Qifei 起飞
 
-| Folder | Isi |
+**English** | [简体中文](README.zh-CN.md)
+
+A token launchpad on X Layer. One transaction creates a token, opens a Uniswap v4 pool against OKB and locks all of the liquidity.
+
+> The contracts have not been audited and are not deployed yet.
+
+| Folder | Contents |
 | --- | --- |
-| `contracts/` | Smart contract (Foundry): `Launchpad`, `QifeiHook`, `QifeiToken`, `Flywheel` |
-| `indexer/` | Membaca transaksi untuk grafik, daftar trade, holder, volume 24 jam |
-| `web/` | Situs (React + Vite) |
+| `contracts/` | Smart contracts (Foundry): `Launchpad`, `QifeiHook`, `QifeiToken`, `Flywheel` |
+| `indexer/` | Reads trades for charts, trade lists, holders and 24h volume |
+| `web/` | The site (React + Vite), in English and Chinese |
 
-## Mengganti brand
+## Fees and rewards
 
-- Nama, ticker, link sosial: `web/src/config.ts`
-- Logo: `web/logo.py` membuat semua versinya (`logo.svg`, `logo-square.svg`, `mark-white.svg`, `mark-black.svg` di `web/public/`). Untuk X/Telegram pakai `logo-1024.png`. Huruf 起飞 ada di `web/src/Hanzi.tsx`
-- Warna: dua baris pertama `web/src/styles.css`
-- Teks Inggris dan Mandarin: berpasangan dalam `tr('English', '中文')` di `web/src`
-- Judul tab: `web/index.html`
+- 1% base fee: 50% buys back and burns the main token, 30% goes to its holders, 20% to the treasury.
+- 0–5% creator tax, split between the token's holders and its creator. It is fixed at launch.
+- The opening market cap is about 25 OKB. `setStartTick` changes it for later launches.
 
-## Deploy ke X Layer
+## Deploy to X Layer
 
-**Sebelum memakai uang sungguhan, minta audit independen untuk `contracts/src`.** Kontrak ini sudah diuji di chain lokal dan di salinan lokal X Layer dengan Uniswap v4 asli, tetapi belum diaudit.
+**Get an independent audit of `contracts/src` before using real money.** The contracts pass their tests on a local chain and on a local fork of X Layer with the live Uniswap v4 contracts.
 
-Butuh [Foundry](https://getfoundry.sh), Node 22.13+, dan wallet berisi OKB untuk gas.
+You need [Foundry](https://getfoundry.sh), Node 22.13+ and a wallet with OKB for gas.
 
-1. Siapkan kontrak dan jalankan tes:
+1. Install the contracts and run the tests:
 
    ```bash
    cd contracts && npm install && forge test
    ```
 
-   Untuk mengulang semua tes terhadap Uniswap v4 asli di salinan X Layer:
+   To run every test again on a fork of X Layer:
 
    ```bash
    XLAYER_FORK=https://rpc.xlayer.tech FOUNDRY_FUZZ_RUNS=64 forge test --match-contract XLayerForkTest
    ```
 
-2. Simpan kunci wallet deployer (terenkripsi, tidak masuk ke file proyek):
+2. Save the deployer key. It is stored encrypted, outside the project:
 
    ```bash
    cast wallet import deployer --interactive
    ```
 
-3. Simulasikan dulu. Ganti kedua alamat; `TREASURY` menerima 20% dari fee dasar:
+3. Simulate first. Replace both addresses; `TREASURY` receives 20% of the base fee:
 
    ```bash
    TREASURY=0xTREASURY forge script script/Deploy.s.sol --rpc-url xlayer --account deployer --sender 0xDEPLOYER
    ```
 
-4. Kalau simulasi berhasil, ulangi perintah itu dengan tambahan `--broadcast`. Alamat kontrak tersimpan di `contracts/deployments/196.json`.
+4. If the simulation succeeds, run the same command with `--broadcast` added. The contract addresses are saved in `contracts/deployments/196.json`.
 
-5. Jalankan indexer di server yang selalu menyala (bukan hosting statis):
+5. Run the indexer on a server that stays on (static hosting will not do):
 
    ```bash
    cd indexer && npm install && npm start
    ```
 
-   Pengaturan lewat environment: `RPC_URL`, `CHUNK` (batas blok per permintaan log), `PORT`, `DB`, `CORS_ORIGIN`. Taruh di belakang HTTPS.
+   Settings are environment variables: `RPC_URL`, `CHUNK` (block limit per log request), `PORT`, `DB`, `CORS_ORIGIN`. Put it behind HTTPS.
 
-6. Salin `web/.env.example` ke `web/.env.local`, isi alamat dari langkah 4 dan URL indexer, lalu:
+6. Copy `web/.env.example` to `web/.env.local`, fill in the addresses from step 4 and the indexer URL, then build:
 
    ```bash
    cd web && npm install && npm run build
    ```
 
-   Unggah `web/dist` ke hosting statis mana pun.
+   Upload `web/dist` to any static host.
 
-7. Buat token utama lewat situs, lalu daftarkan ke flywheel. **Hanya bisa sekali**:
+7. Launch the main token on the site, then register it with the flywheel. **This can only be done once**:
 
    ```bash
    cast send 0xFLYWHEEL "setMainToken(address)" 0xTOKEN --rpc-url https://rpc.xlayer.tech --account deployer
    ```
 
-8. Flywheel dijalankan dari halaman Flywheel dengan wallet keeper (awalnya wallet deployer).
+8. Run the flywheel from the Flywheel page with the keeper wallet, which is the deployer at first.
 
-Setelah deploy, pindahkan kepemilikan `Launchpad` dan `Flywheel` ke multisig dengan `transferOwnership`.
+After deploying, move ownership of `Launchpad` and `Flywheel` to a multisig with `transferOwnership`.
 
-## Aturan ekonomi
+## Change the branding
 
-- Fee dasar 1%: 50% buyback dan burn, 30% holder token utama, 20% treasury.
-- Pajak kreator 0–5%, dibagi antara holder dan kreator, permanen sejak launch.
-- Market cap awal sekitar 25 OKB. Ubah untuk launch berikutnya dengan `setStartTick`.
+- Name, ticker and social links: `web/src/config.ts`
+- Logo: `web/logo.py` generates the SVG versions in `web/public/`. Use `logo-1024.png` for social profiles. The 起飞 lettering is in `web/src/Hanzi.tsx`
+- Colours: the first two lines of `web/src/styles.css`
+- English and Chinese text: paired as `tr('English', '中文')` in `web/src`
+- Tab title: `web/index.html`
 
-## Batasan yang diketahui
+## Known limitations
 
-- Trader mahir dengan router sendiri bisa meminjam token pool sesaat dan mengambil kembali sebagian pajak holder dari trade miliknya. Fee dasar, bagian kreator, dan OKB milik orang lain tidak terpengaruh.
-- Token yang disimpan di kontrak lain mengumpulkan reward untuk kontrak itu, bukan pemiliknya.
-- Indexer menunggu 3 blok tetapi tidak menangani reorg yang lebih dalam.
-- Situs menampilkan 400 token terbaru.
+- A skilled trader with a custom router can briefly borrow the pool's tokens and recover part of the holder tax on their own trades. The base fee, the creator's share and other people's OKB are not affected.
+- Tokens held by another contract earn rewards for that contract, not for the person who deposited them.
+- The indexer waits 3 blocks but does not handle deeper reorgs.
+- The site shows the 400 newest tokens.
