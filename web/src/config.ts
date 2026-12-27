@@ -4,7 +4,7 @@ import { defineChain, type Address } from 'viem'
 export const BRAND = {
   name: 'Qifei',
   hanzi: '起飞',
-  ticker: 'QIFEI',
+  ticker: 'QIFEIPAD',
   x: 'https://x.com/qifeipadfun', // Links show up once filled in.
   telegram: '',
 }
@@ -31,6 +31,9 @@ export const chain = defineChain({
   rpcUrls: { default: { http: [RPC] } },
   blockExplorers: { default: { name: 'OKLink', url: EXPLORER } },
 })
+/** Our own token. */
+export const OFFICIAL = '0x3da7aa8c3f5F74d63d3537Dc449E5cFe01637B38'
+export const isOfficial = (a: string) => a.toLowerCase() === OFFICIAL.toLowerCase()
 /** Impostors using our name or logo. Kept out of the public lists; the page still opens, with a warning, so holders can sell. */
 export const FAKES = ['0x781e1cdc8680c538a7e8db96a208e35338dfb0fd']
 export const isFake = (a: string) => FAKES.includes(a.toLowerCase())

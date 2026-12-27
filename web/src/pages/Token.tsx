@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { CandlestickSeries, createChart, HistogramSeries, type IChartApi, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
 import { formatEther, isAddress, parseEther, type Address } from 'viem'
-import { ADDR, DEPLOYED, EXPLORER, INDEXER, isFake } from '../config'
+import { ADDR, DEPLOYED, EXPLORER, INDEXER, isFake, isOfficial } from '../config'
 import { ago, api, client, explain, fetchToken, fmt, money, padAbi, short, SUPPLY, tokenAbi, usePoll, type Token, type Trade } from '../lib'
 import { Avatar } from '../TokenList'
 import { useTr } from '../i18n'
@@ -114,7 +114,7 @@ export default function TokenPage() {
   return (
     <div className="page">
       {isFake(t.address) && <p className="fake" role="alert"><b>{tr('This is not an official Qifei token.', '这不是起飞官方代币。')}</b> {tr('Someone else launched it with our name and logo. Do not buy it. If you already hold some, you can still sell here.', '他人冒用我们的名称和标志发行，请勿购买。如已持有，仍可在此卖出。')}</p>}
-      <div className="tok-head"><Avatar t={t} size={72} /><div><h1>{t.name} <small>{t.symbol}</small></h1>
+      <div className="tok-head"><Avatar t={t} size={72} /><div><h1>{t.name} <small>{t.symbol}</small>{isOfficial(t.address) && <span className="tag">{tr('official', '官方')}</span>}</h1>
         <p className="meta"><button className="link num" onClick={() => navigator.clipboard.writeText(t.address).then(() => notify({ text: tr('Address copied', '地址已复制') }))}>{short(t.address)}</button>
           <a href={`${EXPLORER}/address/${t.address}`} target="_blank" rel="noreferrer">{tr('Explorer', '区块浏览器')}</a>{links.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer nofollow ugc">{l}</a>)}<span>{tr('by', '创建者')} <span className="num">{short(t.creator)}</span>{tr(`, ${ago(t.createdAt)} ago`, `，${ago(t.createdAt)}前`)}</span></p></div></div>
       <dl className="stats"><div><dt>{tr('Market cap', '市值')}</dt><dd className="num">{money(t.mcap, usd)}</dd></div><div><dt>{tr('Total volume', '总交易量')}</dt><dd className="num">{fmt(t.volume)} OKB</dd></div><div><dt>{tr('Holders', '持有者')}</dt><dd className="num">{info?.holderCount ?? '–'}</dd></div><div><dt>{tr('Paid to holders', '已分给持有者')}</dt><dd className="num">{fmt(t.rewards)} OKB</dd></div></dl>

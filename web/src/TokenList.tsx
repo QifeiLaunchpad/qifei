@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTr } from './i18n'
-import { DEPLOYED, INDEXER, isFake } from './config'
+import { DEPLOYED, INDEXER, isFake, isOfficial } from './config'
 import { ago, api, fetchTokens, fmt, money, usePoll, type Stats, type Token } from './lib'
 
 export function Avatar({ t, size = 44 }: { t: { symbol: string; meta: { image?: string } }; size?: number }) {
@@ -45,7 +45,7 @@ export function TokenList({ limit, search }: { limit?: number; search?: boolean 
           <thead><tr><th>{tr('Token', '代币')}</th><th>{tr('Market cap', '市值')}</th><th className="hide-s">{tr('24h volume', '24 小时交易量')}</th><th>{tr('24h', '24 小时')}</th><th className="hide-m">{tr('Trend', '走势')}</th><th className="hide-m">{tr('Trading fee', '交易费')}</th><th className="hide-s">{tr('Age', '时长')}</th></tr></thead>
           <tbody>{rows.map((t) => { const s = st(t); return (
             <tr key={t.address}>
-              <td><Link to={`/token/${t.address}`} className="who"><Avatar t={t} /><span><b>{t.name}</b><small>{t.symbol}</small></span></Link></td>
+              <td><Link to={`/token/${t.address}`} className="who"><Avatar t={t} /><span><b>{t.name}</b><small>{t.symbol}</small></span>{isOfficial(t.address) && <span className="tag">{tr('official', '官方')}</span>}</Link></td>
               <td className="num">{money(t.mcap, usd)}</td><td className="num hide-s">{s ? fmt(s.volume24h) + ' OKB' : '–'}</td><td className="num"><Change v={s?.change24h} /></td>
               <td className="hide-m"><Spark pts={s?.spark ?? []} /></td>
               <td className="hide-m"><span className="num">{1 + t.tax}%</span>{t.tax > 0 && t.holderShare > 0 && <span className="tag">{tr('pays holders', '持币分红')}</span>}</td><td className="num hide-s">{ago(t.createdAt)}</td>
