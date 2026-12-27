@@ -44,7 +44,7 @@ X Layer 上的代币发射平台。一笔交易即可创建代币、开设与 OK
    cast wallet import deployer --interactive
    ```
 
-3. 先进行模拟。请替换两个地址；`TREASURY` 将收到基础手续费的 20%：
+3. 先进行模拟。请替换两个地址；`TREASURY` 将收到基础手续费的 20%。如需将合约所有权交给部署钱包以外的地址，请加上 `OWNER=0xOWNER`：
 
    ```bash
    TREASURY=0xTREASURY forge script script/Deploy.s.sol --rpc-url xlayer --account deployer --sender 0xDEPLOYER

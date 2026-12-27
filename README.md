@@ -44,7 +44,7 @@ You need [Foundry](https://getfoundry.sh), Node 22.13+ and a wallet with OKB for
    cast wallet import deployer --interactive
    ```
 
-3. Simulate first. Replace both addresses; `TREASURY` receives 20% of the base fee:
+3. Simulate first. Replace both addresses; `TREASURY` receives 20% of the base fee. Add `OWNER=0xOWNER` to give the contracts to another wallet than the deployer:
 
    ```bash
    TREASURY=0xTREASURY forge script script/Deploy.s.sol --rpc-url xlayer --account deployer --sender 0xDEPLOYER
