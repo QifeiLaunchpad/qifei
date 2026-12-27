@@ -12,7 +12,6 @@ export const BRAND = {
 const env = import.meta.env
 const id = Number(env.VITE_CHAIN_ID || 196)
 export const RPC: string = env.VITE_RPC_URL || 'https://rpc.xlayer.tech'
-export const INDEXER: string = (env.VITE_INDEXER_URL || '').replace(/\/$/, '')
 /** The live X Layer deployment, used unless .env.local says otherwise. */
 const LIVE = id === 196 ? { launchpad: '0x5A585191EEcc481D1E491dA96bA8e434c0Dc6B10', hook: '0xe20913EC37D5e612D6cdd0526C7AecDc2Cb0A8CC', flywheel: '0xEe8D4FED9F9a5d299595F87445624C375026C3a6' } : { launchpad: '', hook: '', flywheel: '' }
 export const ADDR = {
@@ -20,6 +19,9 @@ export const ADDR = {
   hook: (env.VITE_HOOK || LIVE.hook) as Address,
   flywheel: (env.VITE_FLYWHEEL || LIVE.flywheel) as Address,
 }
+/** Charts, trades, holders and volume. The live indexer only knows the live contracts. */
+const LIVE_INDEXER = ADDR.launchpad && ADDR.launchpad === LIVE.launchpad ? 'https://qifei-production-12ffd09c.up.railway.app' : ''
+export const INDEXER: string = (env.VITE_INDEXER_URL || LIVE_INDEXER).replace(/\/$/, '')
 export const DEPLOYED = Boolean(ADDR.launchpad && ADDR.hook && ADDR.flywheel)
 export const EXPLORER = 'https://www.oklink.com/x-layer'
 export const chain = defineChain({
