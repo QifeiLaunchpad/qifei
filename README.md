@@ -18,7 +18,7 @@ Launchpad token di X Layer. Satu transaksi membuat token, membuka pool Uniswap v
 
 ## Deploy ke X Layer
 
-**Sebelum memakai uang sungguhan, minta audit independen untuk `contracts/src`.** Kontrak ini baru diuji di chain lokal.
+**Sebelum memakai uang sungguhan, minta audit independen untuk `contracts/src`.** Kontrak ini sudah diuji di chain lokal dan di salinan lokal X Layer dengan Uniswap v4 asli, tetapi belum diaudit.
 
 Butuh [Foundry](https://getfoundry.sh), Node 22.13+, dan wallet berisi OKB untuk gas.
 
@@ -26,6 +26,12 @@ Butuh [Foundry](https://getfoundry.sh), Node 22.13+, dan wallet berisi OKB untuk
 
    ```bash
    cd contracts && npm install && forge test
+   ```
+
+   Untuk mengulang semua tes terhadap Uniswap v4 asli di salinan X Layer:
+
+   ```bash
+   XLAYER_FORK=https://rpc.xlayer.tech FOUNDRY_FUZZ_RUNS=64 forge test --match-contract XLayerForkTest
    ```
 
 2. Simpan kunci wallet deployer (terenkripsi, tidak masuk ke file proyek):

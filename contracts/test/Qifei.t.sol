@@ -61,8 +61,8 @@ contract QifeiTest is Test {
     address creator = makeAddr("creator");
     address treasury = makeAddr("treasury");
 
-    function setUp() public {
-        pm = new PoolManager(address(this));
+    function setUp() public virtual {
+        pm = _poolManager();
         address h = address(uint160(0x4444 << 144) | uint160(0x28CC));
         deployCodeTo("QifeiHook.sol:QifeiHook", abi.encode(pm, address(this)), h);
         hook = QifeiHook(h);
@@ -72,6 +72,10 @@ contract QifeiTest is Test {
         vm.deal(alice, 1000 ether);
         vm.deal(bob, 1000 ether);
         vm.deal(creator, 1000 ether);
+    }
+
+    function _poolManager() internal virtual returns (PoolManager) {
+        return new PoolManager(address(this));
     }
 
     function _launch(uint16 tax, uint16 share, uint256 value) internal returns (QifeiToken t) {
