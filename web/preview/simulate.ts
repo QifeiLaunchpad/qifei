@@ -60,10 +60,10 @@ const eyes = (g: CanvasRenderingContext2D, x: number, y: number, gap: number) =>
 const SAMPLES: [string, string, string, number, number, number, number, string][] = [
   ['起飞 Qifei', 'QIFEI', 'The launchpad’s own token. The flywheel buys and burns it.', 0, 0, 20, 78, logo],
   ['Mango Season', 'MANGO', 'Ripe for about nine days a year.', 3, 1, 16, 46, picture('#BFE3C0', (g) => { blob(g, '#FFB22E', 'M36 78C30 44 66 28 88 44C108 62 96 104 66 104C48 104 38 94 36 78Z'); blob(g, '#2E9E5B', 'M80 40C82 22 98 18 108 20C106 36 96 42 80 40Z'); eyes(g, 56, 72, 24) })],
-  ['Komodo Nap', 'KMDO', 'Slow until lunch.', 5, 0.6, 13, 38, picture('#F6D9A8', (g) => { blob(g, '#6C9A5B', 'M18 78C22 50 52 42 82 50C104 54 116 68 112 82C94 92 40 96 18 78Z'); line(g, 'M34 78H104'); line(g, 'M80 64Q87 70 94 64') })],
-  ['Layangan', 'LYGN', 'A kite with commitment issues.', 0, 0, 9, 20, picture('#A9D6F0', (g) => { blob(g, '#E8475B', 'M64 16L98 56L64 98L30 56Z'); line(g, 'M64 16V98M30 56H98M64 98Q50 108 66 118') })],
-  ['Kopi Tubruk', 'KOPI', 'Let the grounds settle first.', 2, 0.5, 5, 26, picture('#F3E9DC', (g) => { blob(g, '#fff', 'M28 50H88V84Q88 106 58 106Q28 106 28 84Z'); blob(g, '#6B3E26', 'M28 50H88V62H28Z'); line(g, 'M88 60Q108 60 106 74Q104 88 88 86M46 36Q40 28 48 20M68 36Q62 28 70 20') })],
-  ['Becak Racer', 'BECAK', 'Three wheels, no brakes.', 1, 1, 2, 14, picture('#FFD9E0', (g) => { blob(g, '#3E7BD6', 'M24 78V48Q44 28 66 48V78Z'); line(g, 'M66 70H94L88 44M88 44H100'); blob(g, '#fff', 'M22 92a14 14 0 1 0 28 0a14 14 0 1 0-28 0'); blob(g, '#fff', 'M80 92a14 14 0 1 0 28 0a14 14 0 1 0-28 0') })],
+  ['Lizard Nap', 'LZRD', 'Slow until lunch.', 5, 0.6, 13, 38, picture('#F6D9A8', (g) => { blob(g, '#6C9A5B', 'M18 78C22 50 52 42 82 50C104 54 116 68 112 82C94 92 40 96 18 78Z'); line(g, 'M34 78H104'); line(g, 'M80 64Q87 70 94 64') })],
+  ['Paper Kite', 'KITE', 'A kite with commitment issues.', 0, 0, 9, 20, picture('#A9D6F0', (g) => { blob(g, '#E8475B', 'M64 16L98 56L64 98L30 56Z'); line(g, 'M64 16V98M30 56H98M64 98Q50 108 66 118') })],
+  ['Black Coffee', 'BREW', 'Let the grounds settle first.', 2, 0.5, 5, 26, picture('#F3E9DC', (g) => { blob(g, '#fff', 'M28 50H88V84Q88 106 58 106Q28 106 28 84Z'); blob(g, '#6B3E26', 'M28 50H88V62H28Z'); line(g, 'M88 60Q108 60 106 74Q104 88 88 86M46 36Q40 28 48 20M68 36Q62 28 70 20') })],
+  ['Rickshaw Racer', 'RICK', 'Three wheels, no brakes.', 1, 1, 2, 14, picture('#FFD9E0', (g) => { blob(g, '#3E7BD6', 'M24 78V48Q44 28 66 48V78Z'); line(g, 'M66 70H94L88 44M88 44H100'); blob(g, '#fff', 'M22 92a14 14 0 1 0 28 0a14 14 0 1 0-28 0'); blob(g, '#fff', 'M80 92a14 14 0 1 0 28 0a14 14 0 1 0-28 0') })],
 ]
 for (const [name, symbol, description, tax, share, hours, trades, image] of SAMPLES) {
   const start = now() - hours * 3600, t = create(PEOPLE[Math.floor(rnd() * 14)], name, symbol, JSON.stringify({ image, description }), tax, share, start)
