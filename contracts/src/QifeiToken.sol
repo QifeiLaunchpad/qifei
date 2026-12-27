@@ -9,7 +9,7 @@ interface IRewardPayer {
 
 /// @notice Fixed-supply ERC-20. No owner, no mint, no pause, no transfer tax.
 /// Trading fees earmarked for holders are tracked here pro rata; the OKB itself stays in the hook.
-contract LontarToken is ERC20 {
+contract QifeiToken is ERC20 {
     uint256 public constant SUPPLY = 1_000_000_000e18;
     address public constant DEAD = 0x000000000000000000000000000000000000dEaD;
     uint256 private constant Q = 2 ** 128;

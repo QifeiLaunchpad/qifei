@@ -13,8 +13,8 @@ import {PoolId, PoolIdLibrary} from "@uniswap/v4-core/src/types/PoolId.sol";
 import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
 import {Currency, CurrencyLibrary} from "@uniswap/v4-core/src/types/Currency.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-import {LontarToken} from "./LontarToken.sol";
-import {LontarHook} from "./LontarHook.sol";
+import {QifeiToken} from "./QifeiToken.sol";
+import {QifeiHook} from "./QifeiHook.sol";
 
 /// @notice Creates tokens, opens their Uniswap v4 pool with 100% of supply, and routes trades.
 /// There is no function that removes liquidity: positions are locked for good.
@@ -27,7 +27,7 @@ contract Launchpad is IUnlockCallback, Ownable {
     uint256 public constant MAX_METADATA = 16_384;
 
     IPoolManager public immutable poolManager;
-    LontarHook public immutable hook;
+    QifeiHook public immutable hook;
 
     /// @notice Starting tick for new launches. 175000 is a ~25 OKB opening market cap.
     int24 public startTick = 175_000;
@@ -78,7 +78,7 @@ contract Launchpad is IUnlockCallback, Ownable {
     error BadInput();
     error OnlyPoolManager();
 
-    constructor(IPoolManager pm, LontarHook hook_, address owner_) Ownable(owner_) {
+    constructor(IPoolManager pm, QifeiHook hook_, address owner_) Ownable(owner_) {
         poolManager = pm;
         hook = hook_;
     }
@@ -107,7 +107,7 @@ contract Launchpad is IUnlockCallback, Ownable {
                 || bytes(metadata).length > MAX_METADATA || taxBps > 500 || holderShareBps > 10_000
         ) revert BadInput();
 
-        LontarToken t = new LontarToken(name, symbol, msg.sender, address(hook), address(poolManager));
+        QifeiToken t = new QifeiToken(name, symbol, msg.sender, address(hook), address(poolManager));
         token = address(t);
         infoOf[token] =
             Info(token, msg.sender, uint64(block.timestamp), taxBps, holderShareBps, _store(bytes(metadata)));
@@ -174,7 +174,7 @@ contract Launchpad is IUnlockCallback, Ownable {
         if (action == Action.Launch) {
             uint160 lo = TickMath.getSqrtPriceAtTick(TICK_LOWER);
             uint160 hi = TickMath.getSqrtPriceAtTick(startTick);
-            uint256 supply = LontarToken(token).SUPPLY();
+            uint256 supply = QifeiToken(token).SUPPLY();
             uint256 liquidity = FullMath.mulDiv(supply, 1 << 96, hi - lo);
             (BalanceDelta d,) = poolManager.modifyLiquidity(
                 key,
@@ -209,8 +209,8 @@ contract Launchpad is IUnlockCallback, Ownable {
 
     function _pay(address token, address from, uint256 amount) private {
         poolManager.sync(Currency.wrap(token));
-        if (from == address(this)) LontarToken(token).transfer(address(poolManager), amount);
-        else LontarToken(token).transferFrom(from, address(poolManager), amount);
+        if (from == address(this)) QifeiToken(token).transfer(address(poolManager), amount);
+        else QifeiToken(token).transferFrom(from, address(poolManager), amount);
         poolManager.settle();
     }
 
@@ -227,7 +227,7 @@ contract Launchpad is IUnlockCallback, Ownable {
     function getToken(address token) public view returns (View memory v) {
         _known(token);
         Info memory i = infoOf[token];
-        LontarToken t = LontarToken(token);
+        QifeiToken t = QifeiToken(token);
         (uint160 p,,,) = poolManager.getSlot0(poolKey(token).toId());
         v = View(
             token,

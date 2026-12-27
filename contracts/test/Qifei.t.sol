@@ -9,8 +9,8 @@ import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
 import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
 import {TickMath} from "@uniswap/v4-core/src/libraries/TickMath.sol";
 import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
-import {LontarHook} from "../src/LontarHook.sol";
-import {LontarToken} from "../src/LontarToken.sol";
+import {QifeiHook} from "../src/QifeiHook.sol";
+import {QifeiToken} from "../src/QifeiToken.sol";
 import {Launchpad} from "../src/Launchpad.sol";
 import {Flywheel} from "../src/Flywheel.sol";
 
@@ -43,7 +43,7 @@ contract RawRouter {
         if (b.amount0() > 0) pm.take(k.currency0, address(this), uint128(b.amount0()));
         if (b.amount1() < 0) {
             pm.sync(k.currency1);
-            LontarToken(Currency.unwrap(k.currency1)).transfer(address(pm), uint128(-b.amount1()));
+            QifeiToken(Currency.unwrap(k.currency1)).transfer(address(pm), uint128(-b.amount1()));
             pm.settle();
         }
         if (b.amount1() > 0) pm.take(k.currency1, address(this), uint128(b.amount1()));
@@ -51,9 +51,9 @@ contract RawRouter {
     }
 }
 
-contract LontarTest is Test {
+contract QifeiTest is Test {
     PoolManager pm;
-    LontarHook hook;
+    QifeiHook hook;
     Launchpad pad;
     Flywheel fly;
     address alice = makeAddr("alice");
@@ -64,8 +64,8 @@ contract LontarTest is Test {
     function setUp() public {
         pm = new PoolManager(address(this));
         address h = address(uint160(0x4444 << 144) | uint160(0x28CC));
-        deployCodeTo("LontarHook.sol:LontarHook", abi.encode(pm, address(this)), h);
-        hook = LontarHook(h);
+        deployCodeTo("QifeiHook.sol:QifeiHook", abi.encode(pm, address(this)), h);
+        hook = QifeiHook(h);
         pad = new Launchpad(pm, hook, address(this));
         fly = new Flywheel(pad, hook, address(this), treasury);
         hook.wire(address(pad), address(fly));
@@ -74,17 +74,17 @@ contract LontarTest is Test {
         vm.deal(creator, 1000 ether);
     }
 
-    function _launch(uint16 tax, uint16 share, uint256 value) internal returns (LontarToken t) {
+    function _launch(uint16 tax, uint16 share, uint256 value) internal returns (QifeiToken t) {
         vm.prank(creator);
-        t = LontarToken(pad.launch{value: value}("Test", "TST", '{"d":"hi"}', tax, share, 0));
+        t = QifeiToken(pad.launch{value: value}("Test", "TST", '{"d":"hi"}', tax, share, 0));
     }
 
-    function _buy(address who, LontarToken t, uint256 v) internal returns (uint256) {
+    function _buy(address who, QifeiToken t, uint256 v) internal returns (uint256) {
         vm.prank(who);
         return pad.buy{value: v}(address(t), who, 0, block.timestamp);
     }
 
-    function _sellAll(address who, LontarToken t) internal returns (uint256 out) {
+    function _sellAll(address who, QifeiToken t) internal returns (uint256 out) {
         uint256 b = t.balanceOf(who);
         vm.startPrank(who);
         t.approve(address(pad), b);
@@ -93,7 +93,7 @@ contract LontarTest is Test {
     }
 
     /// Every OKB the hook owes is backed by claims it holds.
-    function _solvent(LontarToken t, address[3] memory who) internal view {
+    function _solvent(QifeiToken t, address[3] memory who) internal view {
         uint256 owed = hook.protocolOwed() + hook.creatorOwed(creator) + t.undistributed();
         for (uint256 i; i < 3; ++i) owed += t.claimable(who[i]);
         uint256 held = pm.balanceOf(address(hook), 0);
@@ -102,7 +102,7 @@ contract LontarTest is Test {
     }
 
     function test_launchOpensAtExpectedMarketCap() public {
-        LontarToken t = _launch(0, 0, 0);
+        QifeiToken t = _launch(0, 0, 0);
         assertEq(t.balanceOf(address(pad)), 0);
         assertLt(t.balanceOf(t.DEAD()), 1e18);
         uint256 out = _buy(alice, t, 0.01 ether);
@@ -122,7 +122,7 @@ contract LontarTest is Test {
     }
 
     function test_feeSplit() public {
-        LontarToken t = _launch(500, 6000, 0);
+        QifeiToken t = _launch(500, 6000, 0);
         _buy(alice, t, 10 ether);
         assertEq(hook.protocolOwed(), 0.1 ether);
         assertEq(hook.creatorOwed(creator), 0.2 ether);
@@ -141,7 +141,7 @@ contract LontarTest is Test {
     }
 
     function test_quoteMatchesExecution() public {
-        LontarToken t = _launch(300, 5000, 0);
+        QifeiToken t = _launch(300, 5000, 0);
         uint256 q = pad.quote(address(t), true, 3 ether);
         assertEq(q, _buy(alice, t, 3 ether));
         uint256 q2 = pad.quote(address(t), false, t.balanceOf(alice));
@@ -149,12 +149,12 @@ contract LontarTest is Test {
     }
 
     function test_firstBuyIsAtomic() public {
-        LontarToken t = _launch(0, 0, 1 ether);
+        QifeiToken t = _launch(0, 0, 1 ether);
         assertGt(t.balanceOf(creator), 0);
     }
 
     function test_allSwapShapesPayTheFee() public {
-        LontarToken t = _launch(400, 10_000, 0); // 5% total
+        QifeiToken t = _launch(400, 10_000, 0); // 5% total
         RawRouter r = new RawRouter{value: 100 ether}(pm);
         PoolKey memory k = pad.poolKey(address(t));
         uint160 lo = TickMath.MIN_SQRT_PRICE + 1;
@@ -177,7 +177,7 @@ contract LontarTest is Test {
     }
 
     function test_partialFillReverts() public {
-        LontarToken t = _launch(0, 0, 0);
+        QifeiToken t = _launch(0, 0, 0);
         RawRouter r = new RawRouter{value: 100 ether}(pm);
         PoolKey memory k = pad.poolKey(address(t));
         vm.expectRevert();
@@ -185,7 +185,7 @@ contract LontarTest is Test {
     }
 
     function test_outsidersCannotTouchPoolOrHook() public {
-        LontarToken t = _launch(0, 0, 0);
+        QifeiToken t = _launch(0, 0, 0);
         RawRouter r = new RawRouter{value: 1 ether}(pm);
         PoolKey memory k = pad.poolKey(address(t));
         vm.expectRevert();
@@ -193,13 +193,13 @@ contract LontarTest is Test {
         k.tickSpacing = 60;
         vm.expectRevert();
         pm.initialize(k, 1 << 96);
-        vm.expectRevert(LontarHook.AlreadySet.selector);
+        vm.expectRevert(QifeiHook.AlreadySet.selector);
         hook.wire(alice, alice);
-        vm.expectRevert(LontarHook.OnlyToken.selector);
+        vm.expectRevert(QifeiHook.OnlyToken.selector);
         hook.payReward(alice, 1);
-        vm.expectRevert(LontarToken.OnlyHook.selector);
+        vm.expectRevert(QifeiToken.OnlyHook.selector);
         t.notifyReward(1);
-        vm.expectRevert(LontarHook.OnlyPoolManager.selector);
+        vm.expectRevert(QifeiHook.OnlyPoolManager.selector);
         hook.unlockCallback(abi.encode(alice, 1));
         vm.expectRevert(Launchpad.OnlyPoolManager.selector);
         pad.unlockCallback(abi.encode(Launchpad.Action.Sell, address(t), alice, 1));
@@ -208,7 +208,7 @@ contract LontarTest is Test {
     }
 
     function test_slippageAndDeadline() public {
-        LontarToken t = _launch(0, 0, 0);
+        QifeiToken t = _launch(0, 0, 0);
         uint256 q = pad.quote(address(t), true, 1 ether);
         vm.expectRevert(Launchpad.Slippage.selector);
         pad.buy{value: 1 ether}(address(t), alice, q + 1, block.timestamp);
@@ -218,8 +218,8 @@ contract LontarTest is Test {
     }
 
     function test_flywheel() public {
-        LontarToken main = _launch(0, 0, 5 ether);
-        LontarToken other = _launch(0, 0, 0);
+        QifeiToken main = _launch(0, 0, 5 ether);
+        QifeiToken other = _launch(0, 0, 0);
         _buy(alice, other, 100 ether);
         fly.setMainToken(address(main));
         vm.expectRevert(Flywheel.AlreadySet.selector);
@@ -238,7 +238,7 @@ contract LontarTest is Test {
     }
 
     function testFuzz_solventThroughRandomTrading(uint256 seed, uint16 tax, uint16 share) public {
-        LontarToken t = _launch(tax % 501, share % 10_001, 0);
+        QifeiToken t = _launch(tax % 501, share % 10_001, 0);
         address[3] memory who = [alice, bob, creator];
         for (uint256 i; i < 24; ++i) {
             seed = uint256(keccak256(abi.encode(seed)));

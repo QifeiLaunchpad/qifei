@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createPublicClient, formatEther, http, parseAbi, type Address } from 'viem'
 import { ADDR, chain, INDEXER, RPC } from './config'
+import { tr } from './i18n'
 
 export const client = createPublicClient({ chain, transport: http(RPC, { batch: true }), pollingInterval: 1500 })
 
@@ -117,7 +118,8 @@ export const money = (okb: number, usd?: number | null) => (usd ? '$' + fmt(okb 
 export const short = (a: string) => a.slice(0, 6) + '…' + a.slice(-4)
 export function ago(ts: number) {
   const s = Math.max(0, Math.floor(Date.now() / 1000) - ts)
-  return s < 60 ? s + 's' : s < 3600 ? Math.floor(s / 60) + 'm' : s < 86400 ? Math.floor(s / 3600) + 'h' : Math.floor(s / 86400) + 'd'
+  const [n, en, zh] = s < 60 ? [s, 's', '秒'] : s < 3600 ? [s / 60, 'm', '分钟'] : s < 86400 ? [s / 3600, 'h', '小时'] : [s / 86400, 'd', '天']
+  return Math.floor(n) + tr(en, zh)
 }
 /** First-buy estimate for a pool that does not exist yet. Same math as the single-range v4 position. */
 export function estimateFirstBuy(okb: number, tick: number, taxPct: number) {
@@ -128,9 +130,9 @@ export function estimateFirstBuy(okb: number, tick: number, taxPct: number) {
 }
 export function explain(e: unknown): string {
   const s = String((e as { shortMessage?: string })?.shortMessage ?? (e as Error)?.message ?? e)
-  if (/reject|denied/i.test(s)) return 'You cancelled the request in your wallet.'
-  if (/Slippage/.test(s)) return 'The price moved past your slippage limit. Try again or raise the limit.'
-  if (/Expired/.test(s)) return 'The transaction took too long and expired. Try again.'
-  if (/insufficient funds|exceeds the balance/i.test(s)) return 'Not enough OKB for this amount plus gas.'
+  if (/reject|denied/i.test(s)) return tr('You cancelled the request in your wallet.', '您已在钱包中取消请求。')
+  if (/Slippage/.test(s)) return tr('The price moved past your slippage limit. Try again or raise the limit.', '价格变动超出滑点上限，请重试或调高上限。')
+  if (/Expired/.test(s)) return tr('The transaction took too long and expired. Try again.', '交易等待过久已过期，请重试。')
+  if (/insufficient funds|exceeds the balance/i.test(s)) return tr('Not enough OKB for this amount plus gas.', 'OKB 余额不足以支付该金额和 Gas。')
   return s.split('\n')[0].slice(0, 180)
 }

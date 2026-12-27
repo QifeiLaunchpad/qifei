@@ -3,6 +3,8 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { formatEther } from 'viem'
 import { BRAND, chain, DEPLOYED } from './config'
 import { fmt, short } from './lib'
+import { Hanzi } from './Hanzi'
+import { getLang, setLang, useTr } from './i18n'
 import { useWallet } from './wallet'
 import { Home } from './pages/Home'
 import { Explore } from './pages/Explore'
@@ -12,9 +14,10 @@ import { Portfolio } from './pages/Portfolio'
 import { Docs } from './pages/Docs'
 const TokenPage = lazy(() => import('./pages/Token'))
 
-const NAV = [['/explore', 'Explore'], ['/launch', 'Launch'], ['/flywheel', 'Flywheel'], ['/portfolio', 'Portfolio'], ['/docs', 'Docs']]
+const NAV = [['/explore', 'Explore', '浏览'], ['/launch', 'Launch', '发币'], ['/flywheel', 'Flywheel', '飞轮'], ['/portfolio', 'Portfolio', '资产'], ['/docs', 'Docs', '文档']]
 
 export function App() {
+  const tr = useTr()
   const { account, balance, connect, disconnect } = useWallet()
   const { pathname } = useLocation()
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
@@ -27,22 +30,23 @@ export function App() {
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand"><img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={34} height={34} />{BRAND.name.toLowerCase()}</Link>
-        <nav aria-label="Main">{NAV.map(([to, l]) => <NavLink key={to} to={to}>{l}</NavLink>)}</nav>
+        <Link to="/" className="brand"><img src={`${import.meta.env.BASE_URL}mascot.svg`} alt="" width={48} height={40} /><Hanzi height={25} /><span className="py">{BRAND.name.toLowerCase()}</span></Link>
+        <nav aria-label="Main">{NAV.map(([to, en, zh]) => <NavLink key={to} to={to}>{tr(en, zh)}</NavLink>)}</nav>
         <div className="top-r">
-          <button className="icon" onClick={flip} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>
+          <div className="lang" role="group" aria-label="Language / 语言">{([['en', 'EN'], ['zh', '中文']] as const).map(([k, n]) => <button key={k} lang={k} aria-pressed={getLang() === k} onClick={() => setLang(k)}>{n}</button>)}</div>
+          <button className="icon" onClick={flip} aria-label={dark ? tr('Use light theme', '切换浅色模式') : tr('Use dark theme', '切换深色模式')}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {dark ? <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />}
             </svg>
           </button>
           {account
-            ? <button className="btn small" onClick={disconnect} title="Disconnect"><span className="num">{fmt(Number(formatEther(balance)))} OKB</span><span className="hide-s num">{short(account)}</span></button>
-            : <button className="btn small" onClick={connect}>Connect wallet</button>}
+            ? <button className="btn small" onClick={disconnect} title={tr('Disconnect', '断开连接')}><span className="num">{fmt(Number(formatEther(balance)))} OKB</span><span className="hide-s num">{short(account)}</span></button>
+            : <button className="btn small" onClick={connect}>{tr('Connect wallet', '连接钱包')}</button>}
         </div>
       </header>
-      {!DEPLOYED && <p className="banner">Contracts are not connected yet. Add their addresses to <code>.env.local</code> to go live.</p>}
+      {!DEPLOYED && <p className="banner">{tr('Contracts are not connected yet. Add their addresses to .env.local to go live.', '尚未连接合约。请在 .env.local 中填写合约地址后上线。')}</p>}
       <main>
-        <Suspense fallback={<p className="empty">Loading…</p>}>
+        <Suspense fallback={<p className="empty">{tr('Loading…', '加载中…')}</p>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explore" element={<Explore />} />
@@ -51,15 +55,15 @@ export function App() {
             <Route path="/flywheel" element={<Flywheel />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/docs" element={<Docs />} />
-            <Route path="*" element={<div className="page narrow"><h1>Overshot</h1><p>There is no page here.</p><Link className="btn" to="/">Back to the start</Link></div>} />
+            <Route path="*" element={<div className="page narrow"><h1>{tr('Overshot', '飞过头了')}</h1><p>{tr('There is no page here.', '这里没有页面。')}</p><Link className="btn" to="/">{tr('Back to the start', '返回首页')}</Link></div>} />
           </Routes>
         </Suspense>
       </main>
       <footer>
-        <div><b>{BRAND.name}</b> runs on {chain.name} and trades through Uniswap v4.</div>
-        <nav aria-label="Footer">{NAV.map(([to, l]) => <Link key={to} to={to}>{l}</Link>)}
+        <div><b>{BRAND.hanzi} {BRAND.name}</b> {tr(`runs on ${chain.name} and trades through Uniswap v4.`, `运行于 ${chain.name}，通过 Uniswap v4 交易。`)}</div>
+        <nav aria-label="Footer">{NAV.map(([to, en, zh]) => <Link key={to} to={to}>{tr(en, zh)}</Link>)}
           {BRAND.x && <a href={BRAND.x} target="_blank" rel="noreferrer">X</a>}{BRAND.telegram && <a href={BRAND.telegram} target="_blank" rel="noreferrer">Telegram</a>}</nav>
-        <p>Anyone can launch here and nobody reviews the tokens. Most go to zero. Only spend what you can lose.</p>
+        <p>{tr('Anyone can launch here and nobody reviews the tokens. Most go to zero. Only spend what you can lose.', '任何人都可以在此发币，代币未经审核，大多数最终会归零。请只投入您能承受损失的资金。')}</p>
       </footer>
     </>
   )

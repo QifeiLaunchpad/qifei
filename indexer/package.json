@@ -1,1 +1,1 @@
-{ "name": "lontar-indexer", "private": true, "type": "module", "scripts": { "start": "node --disable-warning=ExperimentalWarning index.mjs" }, "dependencies": { "viem": "^2.58.0" }, "engines": { "node": ">=22.13" } }
+{ "name": "qifei-indexer", "private": true, "type": "module", "scripts": { "start": "node --disable-warning=ExperimentalWarning index.mjs" }, "dependencies": { "viem": "^2.58.0" }, "engines": { "node": ">=22.13" } }

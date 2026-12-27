@@ -1,5 +1,6 @@
 // Stands in for X Layer: same pool math and fee rules as the contracts, kept in memory.
 import { decodeFunctionData, encodeAbiParameters, encodeEventTopics, formatEther, parseEther, toHex, zeroAddress, type Address, type Hex } from 'viem'
+import logo from './qifei.webp'
 import { ADDR } from '../src/config'
 import { client, flyAbi, hookAbi, padAbi, SUPPLY, tokenAbi } from '../src/lib'
 
@@ -57,7 +58,7 @@ const line = (g: CanvasRenderingContext2D, d: string) => g.stroke(new Path2D(d))
 const eyes = (g: CanvasRenderingContext2D, x: number, y: number, gap: number) => { g.fillStyle = '#122033'; for (const k of [x, x + gap]) { g.beginPath(); g.arc(k, y, 5, 0, 7); g.fill() } }
 
 const SAMPLES: [string, string, string, number, number, number, number, string][] = [
-  ['Lontar', 'LONTAR', 'The launchpad’s own token. The flywheel buys and burns it.', 0, 0, 20, 78, picture('#F0502D', (g) => { line(g, 'M64 112V80M64 80C40 76 36 58 36 38M64 80C88 76 92 58 92 38'); blob(g, '#FFC53D', 'M46 38a18 18 0 1 0 36 0a18 18 0 1 0-36 0') })],
+  ['起飞 Qifei', 'QIFEI', 'The launchpad’s own token. The flywheel buys and burns it.', 0, 0, 20, 78, logo],
   ['Mango Season', 'MANGO', 'Ripe for about nine days a year.', 3, 1, 16, 46, picture('#BFE3C0', (g) => { blob(g, '#FFB22E', 'M36 78C30 44 66 28 88 44C108 62 96 104 66 104C48 104 38 94 36 78Z'); blob(g, '#2E9E5B', 'M80 40C82 22 98 18 108 20C106 36 96 42 80 40Z'); eyes(g, 56, 72, 24) })],
   ['Komodo Nap', 'KMDO', 'Slow until lunch.', 5, 0.6, 13, 38, picture('#F6D9A8', (g) => { blob(g, '#6C9A5B', 'M18 78C22 50 52 42 82 50C104 54 116 68 112 82C94 92 40 96 18 78Z'); line(g, 'M34 78H104'); line(g, 'M80 64Q87 70 94 64') })],
   ['Layangan', 'LYGN', 'A kite with commitment issues.', 0, 0, 9, 20, picture('#A9D6F0', (g) => { blob(g, '#E8475B', 'M64 16L98 56L64 98L30 56Z'); line(g, 'M64 16V98M30 56H98M64 98Q50 108 66 118') })],

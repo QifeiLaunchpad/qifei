@@ -22,7 +22,7 @@ const abi = parseAbi([
 ])
 const [tradeEvent, transferEvent, launchedEvent] = abi
 
-const db = new DatabaseSync(env.DB ?? `lontar-${dep.chainId}.db`)
+const db = new DatabaseSync(env.DB ?? `qifei-${dep.chainId}.db`)
 db.exec(`PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS tokens(token TEXT PRIMARY KEY);

@@ -2,8 +2,9 @@ import { defineChain, type Address } from 'viem'
 
 /** Everything brand-related lives here, in public/logo.svg, and in the colors at the top of styles.css. */
 export const BRAND = {
-  name: 'Lontar',
-  ticker: 'LONTAR',
+  name: 'Qifei',
+  hanzi: '起飞',
+  ticker: 'QIFEI',
   x: '', // e.g. https://x.com/yourhandle. Links show up once filled in.
   telegram: '',
 }

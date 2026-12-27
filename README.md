@@ -1,18 +1,19 @@
-# Lontar
+# 起飞 Qifei
 
 Launchpad token di X Layer. Satu transaksi membuat token, membuka pool Uniswap v4 terhadap OKB, dan mengunci seluruh likuiditas.
 
 | Folder | Isi |
 | --- | --- |
-| `contracts/` | Smart contract (Foundry): `Launchpad`, `LontarHook`, `LontarToken`, `Flywheel` |
+| `contracts/` | Smart contract (Foundry): `Launchpad`, `QifeiHook`, `QifeiToken`, `Flywheel` |
 | `indexer/` | Membaca transaksi untuk grafik, daftar trade, holder, volume 24 jam |
 | `web/` | Situs (React + Vite) |
 
 ## Mengganti brand
 
 - Nama, ticker, link sosial: `web/src/config.ts`
-- Logo: `web/public/logo.svg`
+- Logo: `web/public/logo.svg` (ikon), `web/public/mascot.svg` (maskot), `web/public/logo-512.png` (untuk X/Telegram); huruf 起飞: `web/src/Hanzi.tsx`
 - Warna: baris pertama `web/src/styles.css`
+- Teks Inggris dan Mandarin: berpasangan dalam `tr('English', '中文')` di `web/src`
 - Judul tab: `web/index.html`
 
 ## Deploy ke X Layer

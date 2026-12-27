@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTr } from './i18n'
 import { DEPLOYED, INDEXER } from './config'
 import { ago, api, fetchTokens, fmt, money, usePoll, type Stats, type Token } from './lib'
 
@@ -16,7 +17,9 @@ export function Spark({ pts }: { pts: number[] }) {
 export const Change = ({ v }: { v?: number }) => v === undefined ? <span className="mute">–</span> : <span className={v >= 0 ? 'up' : 'down'}>{v >= 0 ? '+' : ''}{v.toFixed(Math.abs(v) > 100 ? 0 : 2)}%</span>
 
 const SORTS = ['Trending', 'New', 'Top', 'Pays holders'] as const
+const SORTS_ZH = { Trending: '热门', New: '最新', Top: '市值', 'Pays holders': '持币分红' }
 export function TokenList({ limit, search }: { limit?: number; search?: boolean }) {
+  const tr = useTr()
   const { data, failed } = usePoll(() => (DEPLOYED ? fetchTokens() : Promise.resolve([] as Token[])), [], 8000)
   const { data: stats } = usePoll(() => (INDEXER ? api<Stats>('stats') : Promise.resolve(null)), [], 8000)
   const [sort, setSort] = useState<(typeof SORTS)[number]>('Trending')
@@ -34,22 +37,22 @@ export function TokenList({ limit, search }: { limit?: number; search?: boolean 
   return (
     <>
       <div className="bar">
-        <div className="seg" role="group" aria-label="Sort">{SORTS.map((s) => <button key={s} aria-pressed={s === sort} onClick={() => setSort(s)}>{s}</button>)}</div>
-        {search && <input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Name, symbol or address" aria-label="Search tokens" />}
+        <div className="seg" role="group" aria-label={tr('Sort', '排序')}>{SORTS.map((s) => <button key={s} aria-pressed={s === sort} onClick={() => setSort(s)}>{tr<string>(s, SORTS_ZH[s])}</button>)}</div>
+        {search && <input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder={tr('Name, symbol or address', '名称、符号或地址')} aria-label={tr('Search tokens', '搜索代币')} />}
       </div>
       {rows.length > 0 ? (
         <div className="scroll"><table className="list">
-          <thead><tr><th>Token</th><th>Market cap</th><th className="hide-s">24h volume</th><th>24h</th><th className="hide-m">Trend</th><th className="hide-m">Trading fee</th><th className="hide-s">Age</th></tr></thead>
+          <thead><tr><th>{tr('Token', '代币')}</th><th>{tr('Market cap', '市值')}</th><th className="hide-s">{tr('24h volume', '24 小时交易量')}</th><th>{tr('24h', '24 小时')}</th><th className="hide-m">{tr('Trend', '走势')}</th><th className="hide-m">{tr('Trading fee', '交易费')}</th><th className="hide-s">{tr('Age', '时长')}</th></tr></thead>
           <tbody>{rows.map((t) => { const s = st(t); return (
             <tr key={t.address}>
               <td><Link to={`/token/${t.address}`} className="who"><Avatar t={t} /><span><b>{t.name}</b><small>{t.symbol}</small></span></Link></td>
               <td className="num">{money(t.mcap, usd)}</td><td className="num hide-s">{s ? fmt(s.volume24h) + ' OKB' : '–'}</td><td className="num"><Change v={s?.change24h} /></td>
               <td className="hide-m"><Spark pts={s?.spark ?? []} /></td>
-              <td className="hide-m"><span className="num">{1 + t.tax}%</span>{t.tax > 0 && t.holderShare > 0 && <span className="tag">pays holders</span>}</td><td className="num hide-s">{ago(t.createdAt)}</td>
+              <td className="hide-m"><span className="num">{1 + t.tax}%</span>{t.tax > 0 && t.holderShare > 0 && <span className="tag">{tr('pays holders', '持币分红')}</span>}</td><td className="num hide-s">{ago(t.createdAt)}</td>
             </tr>) })}</tbody>
         </table></div>
       ) : <div className="empty">
-        {failed && !data ? 'Could not reach X Layer. Retrying…' : !data ? 'Loading tokens…' : term || sort === 'Pays holders' ? 'No tokens match.' : <><p>Nothing in the air yet.</p><Link className="btn" to="/launch">Launch the first token</Link></>}
+        {failed && !data ? tr('Could not reach X Layer. Retrying…', '无法连接 X Layer，正在重试…') : !data ? tr('Loading tokens…', '正在加载代币…') : term || sort === 'Pays holders' ? tr('No tokens match.', '没有符合条件的代币。') : <><p>{tr('Nothing in the air yet.', '还没有代币起飞。')}</p><Link className="btn" to="/launch">{tr('Launch the first token', '发行第一个代币')}</Link></>}
       </div>}
     </>
   )

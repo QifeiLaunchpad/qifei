@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createWalletClient, custom, numberToHex, type Address, type EIP1193Provider, type WalletClient } from 'viem'
+import { useTr } from './i18n'
 import { chain, RPC, EXPLORER } from './config'
 import { client, explain } from './lib'
 
@@ -15,6 +16,7 @@ const C = createContext<Ctx>(null!)
 export const useWallet = () => useContext(C)
 
 export function WalletProvider({ children }: { children: ReactNode }) {
+  const tr = useTr()
   const [found, setFound] = useState<Found[]>([])
   const [active, setActive] = useState<Found>()
   const [account, setAccount] = useState<Address>()
@@ -78,8 +80,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       await ensureChain(active.provider)
       const hash = await fn(createWalletClient({ account, chain, transport: custom(active.provider) }), account)
       const r = await client.waitForTransactionReceipt({ hash })
-      if (r.status !== 'success') throw new Error(`${label} failed on-chain. Only gas was spent.`)
-      notify({ text: `${label} confirmed` })
+      if (r.status !== 'success') throw new Error(tr(`${label} failed on-chain. Only gas was spent.`, `${label}在链上失败，仅消耗了 Gas。`))
+      notify({ text: tr(`${label} confirmed`, `${label}成功`) })
       refresh()
       return r
     } catch (e) { notify({ text: explain(e), bad: true }); return null } finally { setBusy(null) }
@@ -91,14 +93,14 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       {children}
       <dialog ref={dialog} className="dialog" onClick={(e) => e.target === dialog.current && dialog.current?.close()}>
         <div className="dialog-in">
-          <h2>Connect a wallet</h2>
+          <h2>{tr('Connect a wallet', '连接钱包')}</h2>
           {found.map((f) => (
             <button key={f.info.uuid} className="wallet" onClick={() => pick(f)}>
               {f.info.icon.startsWith('data:image/') && <img src={f.info.icon} alt="" width={28} height={28} />}{f.info.name}
             </button>
           ))}
-          {!found.length && <p>No wallet found in this browser. Install OKX Wallet or MetaMask, or open this site from your wallet app’s browser.</p>}
-          <button className="btn ghost" onClick={() => dialog.current?.close()}>Close</button>
+          {!found.length && <p>{tr('No wallet found in this browser. Install OKX Wallet or MetaMask, or open this site from your wallet app’s browser.', '此浏览器中未检测到钱包。请安装 OKX Wallet 或 MetaMask，或在钱包 App 的浏览器中打开本站。')}</p>}
+          <button className="btn ghost" onClick={() => dialog.current?.close()}>{tr('Close', '关闭')}</button>
         </div>
       </dialog>
       <div role="status" aria-live="polite">{toast && <div className={'toast' + (toast.bad ? ' bad' : '')}>{toast.text}</div>}</div>

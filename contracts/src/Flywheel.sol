@@ -3,7 +3,7 @@ pragma solidity 0.8.26;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Launchpad} from "./Launchpad.sol";
-import {LontarHook} from "./LontarHook.sol";
+import {QifeiHook} from "./QifeiHook.sol";
 
 /// @notice Receives the 1% base fee: 50% buys back and burns the main token,
 /// 30% goes to main-token holders, 20% to the treasury. The split is fixed.
@@ -11,7 +11,7 @@ contract Flywheel is Ownable {
     address public constant DEAD = 0x000000000000000000000000000000000000dEaD;
 
     Launchpad public immutable launchpad;
-    LontarHook public immutable hook;
+    QifeiHook public immutable hook;
     address public mainToken;
     address public treasury;
     address public keeper;
@@ -32,7 +32,7 @@ contract Flywheel is Ownable {
     error NothingToDo();
     error TransferFailed();
 
-    constructor(Launchpad l, LontarHook h, address owner_, address treasury_) Ownable(owner_) {
+    constructor(Launchpad l, QifeiHook h, address owner_, address treasury_) Ownable(owner_) {
         require(treasury_ != address(0));
         launchpad = l;
         hook = h;

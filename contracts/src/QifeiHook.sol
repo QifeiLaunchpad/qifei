@@ -11,11 +11,11 @@ import {PoolId, PoolIdLibrary} from "@uniswap/v4-core/src/types/PoolId.sol";
 import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
 import {BeforeSwapDelta, toBeforeSwapDelta} from "@uniswap/v4-core/src/types/BeforeSwapDelta.sol";
 import {Currency, CurrencyLibrary} from "@uniswap/v4-core/src/types/Currency.sol";
-import {LontarToken} from "./LontarToken.sol";
+import {QifeiToken} from "./QifeiToken.sol";
 
 /// @notice Takes the trading fee in OKB on every swap and keeps the books for who is owed what.
 /// Fees are held as PoolManager ERC-6909 claims, always fully backed, and paid out on demand.
-contract LontarHook is IUnlockCallback {
+contract QifeiHook is IUnlockCallback {
     using PoolIdLibrary for PoolKey;
 
     uint256 public constant BASE_FEE_BPS = 100;
@@ -172,7 +172,7 @@ contract LontarHook is IUnlockCallback {
         uint256 toHolders = (tax * info.holderShareBps) / BPS;
         protocolOwed += fee - tax;
         creatorOwed[info.creator] += tax - toHolders;
-        if (toHolders > 0) LontarToken(info.token).notifyReward(toHolders);
+        if (toHolders > 0) QifeiToken(info.token).notifyReward(toHolders);
     }
 
     // -------------------------------------------------------------- payouts
@@ -203,7 +203,7 @@ contract LontarHook is IUnlockCallback {
     function donate(address token) external payable {
         if (!isToken[token]) revert UnknownToken();
         poolManager.unlock(abi.encode(address(0), msg.value));
-        LontarToken(token).notifyReward(msg.value);
+        QifeiToken(token).notifyReward(msg.value);
     }
 
     function _payout(address to, uint256 amount) private {

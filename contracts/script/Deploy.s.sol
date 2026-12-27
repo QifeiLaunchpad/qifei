@@ -4,7 +4,7 @@ pragma solidity 0.8.26;
 import {Script, console} from "forge-std/Script.sol";
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
 import {PoolManager} from "@uniswap/v4-core/src/PoolManager.sol";
-import {LontarHook} from "../src/LontarHook.sol";
+import {QifeiHook} from "../src/QifeiHook.sol";
 import {Launchpad} from "../src/Launchpad.sol";
 import {Flywheel} from "../src/Flywheel.sol";
 
@@ -25,7 +25,7 @@ contract Deploy is Script {
         else revert("unsupported chain");
         require(address(pm).code.length > 0, "PoolManager missing");
 
-        bytes32 initHash = keccak256(abi.encodePacked(type(LontarHook).creationCode, abi.encode(pm, owner)));
+        bytes32 initHash = keccak256(abi.encodePacked(type(QifeiHook).creationCode, abi.encode(pm, owner)));
         bytes32 salt;
         for (uint256 i;; ++i) {
             address a = vm.computeCreate2Address(bytes32(i), initHash);
@@ -34,7 +34,7 @@ contract Deploy is Script {
                 break;
             }
         }
-        LontarHook hook = new LontarHook{salt: salt}(pm, owner);
+        QifeiHook hook = new QifeiHook{salt: salt}(pm, owner);
         Launchpad pad = new Launchpad(pm, hook, owner);
         Flywheel fly = new Flywheel(pad, hook, owner, treasury);
         hook.wire(address(pad), address(fly));
