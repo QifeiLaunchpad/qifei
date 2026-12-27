@@ -29,12 +29,12 @@ export function Home() {
             <ul><li>{tr('Holders of the token, in proportion to what they hold', '该代币的持有者，按持仓比例分配')}</li><li>{tr('The creator’s own wallet', '创建者自己的钱包')}</li></ul></div>
         </div>
       </div></section>
-      <section className="page faq"><h2>{tr('Before you launch', '发币之前')}</h2>
+      <section className="page faq"><img className="emblem" src={`${import.meta.env.BASE_URL}emblem.svg`} alt={tr('Qifei emblem: a pilot pig holding a gold coin above the clouds', '起飞徽标：飞行员小猪手持金币，腾云而起')} width={400} height={400} loading="lazy" /><div><h2>{tr('Before you launch', '发币之前')}</h2>
         <details open><summary>{tr('What happens in the launch transaction?', '发币交易会做什么？')}</summary><p>{tr('It creates one billion tokens, puts all of them into a Uniswap v4 pool, and makes your first buy if you added one. There is no bonding curve and no later migration.', '创建 10 亿枚代币，全部放入 Uniswap v4 池，并执行您设置的首次买入（如有）。没有联合曲线，之后也无需迁移。')}</p></details>
         <details><summary>{tr('Can the liquidity be removed?', '流动性可以撤走吗？')}</summary><p>{tr('No. The launchpad contract holds the position and has no function to withdraw it, for us or for the creator.', '不可以。仓位由发射台合约持有，合约中没有任何取出函数，无论是我们还是创建者都无法撤走。')}</p></details>
         <details><summary>{tr('Can the token be changed afterwards?', '发币后还能修改吗？')}</summary><p>{tr('No. Tokens have no owner, no mint function and no blacklist. The name, picture, tax and split are permanent.', '不能。代币没有所有者、没有增发函数，也没有黑名单。名称、图片、税率和分配比例均永久不变。')}</p></details>
         <details><summary>{tr('How do holder rewards arrive?', '持有者奖励如何发放？')}</summary><p>{tr('They build up in OKB with every trade. Claim them from your portfolio whenever you like. Selling does not forfeit what you already earned.', '每笔交易都会以 OKB 累积奖励，您可随时在“资产”页面领取。卖出代币不会损失已获得的奖励。')}</p></details>
-      </section>
+      </div></section>
     </>
   )
 }

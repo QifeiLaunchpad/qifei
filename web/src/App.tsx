@@ -30,7 +30,7 @@ export function App() {
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand"><img src={`${import.meta.env.BASE_URL}mascot.svg`} alt="" width={48} height={40} /><Hanzi height={25} /><span className="py">{BRAND.name.toLowerCase()}</span></Link>
+        <Link to="/" className="brand"><img src={`${import.meta.env.BASE_URL}head.svg`} alt="" width={44} height={44} /><Hanzi height={25} /><span className="py">{BRAND.name.toLowerCase()}</span></Link>
         <nav aria-label="Main">{NAV.map(([to, en, zh]) => <NavLink key={to} to={to}>{tr(en, zh)}</NavLink>)}</nav>
         <div className="top-r">
           <div className="lang" role="group" aria-label="Language / 语言">{([['en', 'EN'], ['zh', '中文']] as const).map(([k, n]) => <button key={k} lang={k} aria-pressed={getLang() === k} onClick={() => setLang(k)}>{n}</button>)}</div>
