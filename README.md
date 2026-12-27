@@ -72,6 +72,8 @@ You need [Foundry](https://getfoundry.sh), Node 22.13+ and a wallet with OKB for
 
    Settings are environment variables: `RPC_URL`, `CHUNK` (block limit per log request), `PORT`, `DB`, `CORS_ORIGIN`. Put it behind HTTPS.
 
+   The `Dockerfile` and `railway.json` in the root run the same indexer on Railway or any Docker host. Mount a volume at `/data`.
+
 6. Copy `web/.env.example` to `web/.env.local`, fill in the addresses from step 4 and the indexer URL, then build. Addresses left empty point to the live contracts above:
 
    ```bash

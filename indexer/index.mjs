@@ -143,3 +143,5 @@ http.createServer((req, res) => {
   catch (e) { console.error(e); res.end('{"error":"internal"}') }
 }).listen(PORT, () => console.log(`indexer on :${PORT}, chain ${dep.chainId}`))
 usd(); setInterval(usd, 60_000); loop()
+// Node ignores SIGTERM when it is a container's main process, so stop on it here.
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { db.close(); process.exit(0) })
