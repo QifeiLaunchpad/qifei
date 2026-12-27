@@ -1,0 +1,20 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib", "node_modules"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 44444444
+via_ir = true
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@uniswap/v4-core/=node_modules/@uniswap/v4-core/",
+  "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+  "solmate/=node_modules/@uniswap/v4-core/lib/solmate/",
+]
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+[rpc_endpoints]
+xlayer = "https://rpc.xlayer.tech"
