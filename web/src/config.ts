@@ -13,10 +13,12 @@ const env = import.meta.env
 const id = Number(env.VITE_CHAIN_ID || 196)
 export const RPC: string = env.VITE_RPC_URL || 'https://rpc.xlayer.tech'
 export const INDEXER: string = (env.VITE_INDEXER_URL || '').replace(/\/$/, '')
+/** The live X Layer deployment, used unless .env.local says otherwise. */
+const LIVE = id === 196 ? { launchpad: '0x5A585191EEcc481D1E491dA96bA8e434c0Dc6B10', hook: '0xe20913EC37D5e612D6cdd0526C7AecDc2Cb0A8CC', flywheel: '0xEe8D4FED9F9a5d299595F87445624C375026C3a6' } : { launchpad: '', hook: '', flywheel: '' }
 export const ADDR = {
-  launchpad: (env.VITE_LAUNCHPAD || '') as Address,
-  hook: (env.VITE_HOOK || '') as Address,
-  flywheel: (env.VITE_FLYWHEEL || '') as Address,
+  launchpad: (env.VITE_LAUNCHPAD || LIVE.launchpad) as Address,
+  hook: (env.VITE_HOOK || LIVE.hook) as Address,
+  flywheel: (env.VITE_FLYWHEEL || LIVE.flywheel) as Address,
 }
 export const DEPLOYED = Boolean(ADDR.launchpad && ADDR.hook && ADDR.flywheel)
 export const EXPLORER = 'https://www.oklink.com/x-layer'

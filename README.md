@@ -6,7 +6,19 @@
 
 A token launchpad on X Layer. One transaction creates a token, opens a Uniswap v4 pool against OKB and locks all of the liquidity.
 
-> The contracts have not been audited and are not deployed yet.
+> The contracts have not been audited. Only use money you can afford to lose.
+
+## Live contracts
+
+X Layer, chain ID 196:
+
+| Contract | Address |
+| --- | --- |
+| `Launchpad` | [`0x5A585191EEcc481D1E491dA96bA8e434c0Dc6B10`](https://www.oklink.com/x-layer/address/0x5A585191EEcc481D1E491dA96bA8e434c0Dc6B10) |
+| `QifeiHook` | [`0xe20913EC37D5e612D6cdd0526C7AecDc2Cb0A8CC`](https://www.oklink.com/x-layer/address/0xe20913EC37D5e612D6cdd0526C7AecDc2Cb0A8CC) |
+| `Flywheel` | [`0xEe8D4FED9F9a5d299595F87445624C375026C3a6`](https://www.oklink.com/x-layer/address/0xEe8D4FED9F9a5d299595F87445624C375026C3a6) |
+
+## Folders
 
 | Folder | Contents |
 | --- | --- |
@@ -20,7 +32,7 @@ A token launchpad on X Layer. One transaction creates a token, opens a Uniswap v
 - 0–5% creator tax, split between the token's holders and its creator. It is fixed at launch.
 - The opening market cap is about 25 OKB. `setStartTick` changes it for later launches.
 
-## Deploy to X Layer
+## Deploy your own copy to X Layer
 
 **Get an independent audit of `contracts/src` before using real money.** The contracts pass their tests on a local chain and on a local fork of X Layer with the live Uniswap v4 contracts.
 
@@ -60,7 +72,7 @@ You need [Foundry](https://getfoundry.sh), Node 22.13+ and a wallet with OKB for
 
    Settings are environment variables: `RPC_URL`, `CHUNK` (block limit per log request), `PORT`, `DB`, `CORS_ORIGIN`. Put it behind HTTPS.
 
-6. Copy `web/.env.example` to `web/.env.local`, fill in the addresses from step 4 and the indexer URL, then build:
+6. Copy `web/.env.example` to `web/.env.local`, fill in the addresses from step 4 and the indexer URL, then build. Addresses left empty point to the live contracts above:
 
    ```bash
    cd web && npm install && npm run build

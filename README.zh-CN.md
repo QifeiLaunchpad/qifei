@@ -6,7 +6,19 @@
 
 X Layer 上的代币发射平台。一笔交易即可创建代币、开设与 OKB 配对的 Uniswap v4 池子，并锁定全部流动性。
 
-> 合约尚未经过审计，也尚未部署。
+> 合约尚未经过审计。请只投入您能承受损失的资金。
+
+## 线上合约
+
+X Layer，链 ID 196：
+
+| 合约 | 地址 |
+| --- | --- |
+| `Launchpad` | [`0x5A585191EEcc481D1E491dA96bA8e434c0Dc6B10`](https://www.oklink.com/x-layer/address/0x5A585191EEcc481D1E491dA96bA8e434c0Dc6B10) |
+| `QifeiHook` | [`0xe20913EC37D5e612D6cdd0526C7AecDc2Cb0A8CC`](https://www.oklink.com/x-layer/address/0xe20913EC37D5e612D6cdd0526C7AecDc2Cb0A8CC) |
+| `Flywheel` | [`0xEe8D4FED9F9a5d299595F87445624C375026C3a6`](https://www.oklink.com/x-layer/address/0xEe8D4FED9F9a5d299595F87445624C375026C3a6) |
+
+## 目录结构
 
 | 目录 | 内容 |
 | --- | --- |
@@ -20,7 +32,7 @@ X Layer 上的代币发射平台。一笔交易即可创建代币、开设与 OK
 - 创建者税 0–5%，由该代币的持有者和创建者分享，发币时确定，之后不可更改。
 - 开盘市值约 25 OKB。可用 `setStartTick` 调整之后发行的代币。
 
-## 部署到 X Layer
+## 在 X Layer 上部署您自己的版本
 
 **在使用真实资金之前，请先对 `contracts/src` 进行独立审计。** 合约已在本地链以及 X Layer 的本地分叉（使用线上真实的 Uniswap v4 合约）上通过测试。
 
@@ -60,7 +72,7 @@ X Layer 上的代币发射平台。一笔交易即可创建代币、开设与 OK
 
    通过环境变量配置：`RPC_URL`、`CHUNK`（每次日志请求的区块上限）、`PORT`、`DB`、`CORS_ORIGIN`。请通过 HTTPS 对外提供服务。
 
-6. 将 `web/.env.example` 复制为 `web/.env.local`，填入第 4 步的合约地址和索引器网址，然后构建：
+6. 将 `web/.env.example` 复制为 `web/.env.local`，填入第 4 步的合约地址和索引器网址，然后构建。地址留空时将使用上方的线上合约：
 
    ```bash
    cd web && npm install && npm run build
