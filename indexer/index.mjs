@@ -14,7 +14,7 @@ const PORT = Number(env.PORT ?? 8787)
 const SUPPLY = 1e9
 const ZERO = '0x0000000000000000000000000000000000000000'
 
-const client = createPublicClient({ transport: rpc(RPC, { batch: true, retryCount: 5 }) })
+const client = createPublicClient({ transport: rpc(RPC, { batch: { batchSize: 5 }, retryCount: 5 }) })
 const abi = parseAbi([
   'event Trade(address indexed token, address indexed trader, bool isBuy, uint256 okb, uint256 tokens, uint256 fee, uint160 sqrtPriceX96)',
   'event Transfer(address indexed from, address indexed to, uint256 value)',
@@ -60,8 +60,9 @@ async function step() {
       batches.push(client.getLogs({ address: list.slice(i, i + 200), event: transferEvent, fromBlock: from, toBlock: to }))
     const [trades, ...tr] = await Promise.all(batches)
     const ts = new Map()
-    await Promise.all([...new Set(trades.map((t) => t.blockNumber))].map(async (b) =>
-      ts.set(b, Number((await client.getBlock({ blockNumber: b })).timestamp))))
+    const blocks = [...new Set(trades.map((t) => t.blockNumber))]
+    for (let i = 0; i < blocks.length; i += 5) // the public RPC rejects large batches, so busy ranges go a few blocks at a time
+      await Promise.all(blocks.slice(i, i + 5).map(async (b) => ts.set(b, Number((await client.getBlock({ blockNumber: b })).timestamp))))
     // One transaction per range, so a crash never double-counts a transfer.
     db.exec('BEGIN')
     try {

@@ -3,7 +3,7 @@ import { createPublicClient, formatEther, http, parseAbi, type Address } from 'v
 import { ADDR, chain, INDEXER, RPC } from './config'
 import { tr } from './i18n'
 
-export const client = createPublicClient({ chain, transport: http(RPC, { batch: true }), pollingInterval: 1500 })
+export const client = createPublicClient({ chain, transport: http(RPC, { batch: { batchSize: 8 } }), pollingInterval: 1500 })
 
 export const padAbi = parseAbi([
   'struct V { address token; address creator; uint64 createdAt; uint16 taxBps; uint16 holderShareBps; string name; string symbol; uint160 sqrtPriceX96; uint256 volume; uint256 burned; uint256 totalRewards; string metadata; }',
