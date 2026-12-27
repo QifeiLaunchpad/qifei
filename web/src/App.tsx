@@ -34,7 +34,7 @@ export function App() {
         <Link to="/" className="brand"><Mark size={32} /><span>{BRAND.name.toLowerCase()}</span><Hanzi height={19} /></Link>
         <nav aria-label="Main">{NAV.map(([to, en, zh]) => <NavLink key={to} to={to}>{tr(en, zh)}</NavLink>)}</nav>
         <div className="top-r">
-          <div className="lang" role="group" aria-label="Language / 语言">{([['en', 'EN'], ['zh', '中文']] as const).map(([k, n]) => <button key={k} lang={k} aria-pressed={getLang() === k} onClick={() => setLang(k)}>{n}</button>)}</div>
+          <div className="lang" role="group" aria-label="Language / 语言">{([['zh', '中文'], ['en', 'EN']] as const).map(([k, n]) => <button key={k} lang={k} aria-pressed={getLang() === k} onClick={() => setLang(k)}>{n}</button>)}</div>
           <button className="icon" onClick={flip} aria-label={dark ? tr('Use light theme', '切换浅色模式') : tr('Use dark theme', '切换深色模式')}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {dark ? <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />}

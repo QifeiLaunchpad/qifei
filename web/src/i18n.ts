@@ -2,8 +2,12 @@ import { useSyncExternalStore } from 'react'
 
 export type Lang = 'en' | 'zh'
 const subs = new Set<() => void>()
-let lang: Lang = localStorage.lang === 'zh' || localStorage.lang === 'en' ? localStorage.lang : navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
-const mark = () => { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en' }
+/** Chinese unless the visitor picked English before. */
+let lang: Lang = localStorage.lang === 'en' ? 'en' : 'zh'
+const mark = () => {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+  document.title = lang === 'zh' ? '起飞 Qifei：X Layer 代币发射平台' : 'Qifei 起飞: token launchpad on X Layer'
+}
 mark()
 
 export const getLang = () => lang
