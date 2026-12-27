@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTr } from './i18n'
-import { DEPLOYED, INDEXER } from './config'
+import { DEPLOYED, INDEXER, isFake } from './config'
 import { ago, api, fetchTokens, fmt, money, usePoll, type Stats, type Token } from './lib'
 
 export function Avatar({ t, size = 44 }: { t: { symbol: string; meta: { image?: string } }; size?: number }) {
@@ -28,7 +28,7 @@ export function TokenList({ limit, search }: { limit?: number; search?: boolean 
   const st = (t: Token) => stats?.tokens[t.address.toLowerCase()]
   const rows = useMemo(() => {
     const k = term.trim().toLowerCase()
-    let r = (data ?? []).filter((t) => !k || t.name.toLowerCase().includes(k) || t.symbol.toLowerCase().includes(k) || t.address.toLowerCase() === k)
+    let r = (data ?? []).filter((t) => !isFake(t.address) || t.address.toLowerCase() === k).filter((t) => !k || t.name.toLowerCase().includes(k) || t.symbol.toLowerCase().includes(k) || t.address.toLowerCase() === k)
     if (sort === 'Pays holders') r = r.filter((t) => t.tax > 0 && t.holderShare > 0).sort((a, b) => b.rewards - a.rewards)
     if (sort === 'Top') r = [...r].sort((a, b) => b.mcap - a.mcap)
     if (sort === 'Trending') r = [...r].sort((a, b) => (st(b)?.volume24h ?? b.volume) - (st(a)?.volume24h ?? a.volume))

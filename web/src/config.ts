@@ -31,3 +31,6 @@ export const chain = defineChain({
   rpcUrls: { default: { http: [RPC] } },
   blockExplorers: { default: { name: 'OKLink', url: EXPLORER } },
 })
+/** Impostors using our name or logo. Kept out of the public lists; the page still opens, with a warning, so holders can sell. */
+export const FAKES = ['0x781e1cdc8680c538a7e8db96a208e35338dfb0fd']
+export const isFake = (a: string) => FAKES.includes(a.toLowerCase())
