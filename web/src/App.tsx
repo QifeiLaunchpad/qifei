@@ -27,7 +27,7 @@ export function App() {
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand"><img src="/logo.svg" alt="" width={34} height={34} />{BRAND.name.toLowerCase()}</Link>
+        <Link to="/" className="brand"><img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={34} height={34} />{BRAND.name.toLowerCase()}</Link>
         <nav aria-label="Main">{NAV.map(([to, l]) => <NavLink key={to} to={to}>{l}</NavLink>)}</nav>
         <div className="top-r">
           <button className="icon" onClick={flip} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>

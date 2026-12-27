@@ -7,3 +7,4 @@ broadcast/
 .env.local
 *.db*
 contracts/deployments/31337.json
+dist-preview/
