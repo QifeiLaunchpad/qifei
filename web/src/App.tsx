@@ -15,6 +15,7 @@ import { Flywheel } from './pages/Flywheel'
 import { Portfolio } from './pages/Portfolio'
 import { Docs } from './pages/Docs'
 const TokenPage = lazy(() => import('./pages/Token'))
+const Guard = lazy(() => import('./pages/Guard'))
 
 const NAV = [['/explore', 'Explore', '浏览'], ['/launch', 'Launch', '发币'], ['/flywheel', 'Flywheel', '飞轮'], ['/portfolio', 'Portfolio', '资产'], ['/docs', 'Docs', '文档']]
 
@@ -59,6 +60,7 @@ export function App() {
             <Route path="/flywheel" element={<Flywheel />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/docs" element={<Docs />} />
+            <Route path="/guard" element={<Guard />} />
             <Route path="*" element={<div className="page narrow"><h1>{tr('Page not found', '页面不存在')}</h1><p>{tr('This address does not lead anywhere.', '这里没有页面。')}</p><Link className="btn" to="/">{tr('Back to the start', '返回首页')}</Link></div>} />
           </Routes>
         </Suspense>
