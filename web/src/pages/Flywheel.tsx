@@ -65,7 +65,7 @@ export function Flywheel() {
       </div>
       {!!log?.runs.length && <>
         <section className="panel burn"><h2>{tr(`${BRAND.ticker} burned over time`, `${BRAND.ticker} 累计销毁`)}</h2><Suspense fallback={<div className="burn-box" />}><BurnChart points={log.burned} /></Suspense></section>
-        <section className="panel burn"><h2>{tr('Every run', '执行记录')}</h2><div className="scroll runs"><table><thead><tr><th>#</th><th>{tr('Burned', '销毁')}</th><th>{tr('Buyback', '回购')}</th><th className="hide-s">{tr('To holders', '分给持有者')}</th><th>{tr('Age', '时间')}</th><th>{tr('Proof', '链上记录')}</th></tr></thead>
+        <section className="panel burn"><h2>{tr('Every run', '执行记录')}</h2><div className="scroll runs"><table><thead><tr><th>#</th><th>{tr('Burned', '销毁')}</th><th>{tr('Buyback', '回购')}</th><th className="hide-s">{tr('To holders', '分给持有者')}</th><th>{tr('Age', '时间')}</th><th>{tr('Proof', '交易')}</th></tr></thead>
           <tbody>{log.runs.map((r) => <tr key={r.id}><td className="num">{r.id}</td><td className="num">{fmt(r.burned)}</td><td className="num">{fmt(r.buyback)} OKB</td><td className="num hide-s">{fmt(r.holders)} OKB</td><td className="num">{ago(r.ts)}</td><td><a href={`${EXPLORER}/tx/${r.tx}`} target="_blank" rel="noreferrer">{tr('View', '查看')}</a></td></tr>)}</tbody></table></div></section></>}
       {d?.main && <Link className="btn" to={`/token/${d.main.address}`}>{tr('Trade', '交易')} {d.main.symbol}</Link>}
     </div>
