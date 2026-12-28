@@ -3,6 +3,7 @@ import { BRAND } from '../config'
 import { useTr } from '../i18n'
 import { Mark } from '../Mark'
 import { TokenList } from '../TokenList'
+import { Feed } from '../Feed'
 
 export function Home() {
   const tr = useTr()
@@ -17,6 +18,7 @@ export function Home() {
         </div>
         <Mark className="hero-m" size={460} />
       </section>
+      <Feed />
       <section className="page"><div className="head"><h2>{tr('Live tokens', '热门代币')}</h2><Link to="/explore">{tr('See all tokens', '查看全部代币')}</Link></div><TokenList limit={8} /></section>
       <section className="fee"><div className="page">
         <div className="fee-t"><h2>{tr('Every trade pays someone', '每笔交易，都有人受益')}</h2><p>{tr('Trades cost 1%. Creators can add up to 5% more and choose who gets it. All of it is collected in OKB, and the rate is fixed at launch.', '每笔交易收取 1% 手续费。创建者可另加最高 5% 的税，并决定归谁所有。全部以 OKB 收取，费率在发币时固定。')}</p></div>

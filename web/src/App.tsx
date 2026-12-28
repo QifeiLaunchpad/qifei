@@ -7,6 +7,7 @@ import { Mark } from './Mark'
 import { Hanzi } from './Hanzi'
 import { getLang, setLang, useTr } from './i18n'
 import { useWallet } from './wallet'
+import { RewardBar } from './RewardBar'
 import { Home } from './pages/Home'
 import { Explore } from './pages/Explore'
 import { Create } from './pages/Create'
@@ -47,6 +48,7 @@ export function App() {
         </div>
       </header>
       {!DEPLOYED && <p className="banner">{tr('Contracts are not connected yet. Add their addresses to .env.local to go live.', '尚未连接合约。请在 .env.local 中填写合约地址后上线。')}</p>}
+      <RewardBar />
       <main>
         <Suspense fallback={<p className="empty">{tr('Loading…', '加载中…')}</p>}>
           <Routes>

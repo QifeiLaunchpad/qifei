@@ -21,8 +21,9 @@ const abi = parseAbi([
   'event Trade(address indexed token, address indexed trader, bool isBuy, uint256 okb, uint256 tokens, uint256 fee, uint160 sqrtPriceX96)',
   'event Transfer(address indexed from, address indexed to, uint256 value)',
   'event Launched(address indexed token, address indexed creator, string name, string symbol, uint16 taxBps, uint16 holderShareBps)',
+  'event Cycle(uint256 indexed id, uint256 buyback, uint256 burned, uint256 toHolders, uint256 toTreasury)',
 ])
-const [tradeEvent, transferEvent, launchedEvent] = abi
+const [tradeEvent, transferEvent, launchedEvent, cycleEvent] = abi
 
 const db = new DatabaseSync(env.DB ?? `qifei-${dep.chainId}.db`)
 db.exec(`PRAGMA journal_mode=WAL;
@@ -30,7 +31,11 @@ CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS tokens(token TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS trades(block INT, idx INT, ts INT, tx TEXT, token TEXT, trader TEXT, buy INT, okb REAL, tokens REAL, fee REAL, price REAL, PRIMARY KEY(block, idx));
 CREATE INDEX IF NOT EXISTS trades_token ON trades(token, block, idx);
-CREATE TABLE IF NOT EXISTS balances(token TEXT, account TEXT, amount TEXT, PRIMARY KEY(token, account));`)
+CREATE TABLE IF NOT EXISTS balances(token TEXT, account TEXT, amount TEXT, PRIMARY KEY(token, account));
+CREATE INDEX IF NOT EXISTS trades_block ON trades(block, idx);
+CREATE TABLE IF NOT EXISTS cycles(id INTEGER PRIMARY KEY, ts INT, tx TEXT, buyback REAL, burned REAL, holders REAL, treasury REAL);
+CREATE INDEX IF NOT EXISTS cycles_tx ON cycles(tx);
+CREATE TABLE IF NOT EXISTS launches(token TEXT PRIMARY KEY, block INT, ts INT, tx TEXT, creator TEXT, name TEXT, symbol TEXT);`)
 const q = {
   get: db.prepare('SELECT v FROM meta WHERE k=?'),
   set: db.prepare('INSERT INTO meta VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v'),
@@ -86,6 +91,32 @@ async function step() {
     from = to + 1n
   }
 }
+// Flywheel runs and launches keep their own cursor, so an existing database fills them in without a full re-read.
+async function stepExtras() {
+  const head = (await client.getBlockNumber({ cacheTime: 0 })) - LAG
+  let from = BigInt(q.get.get('extras')?.v ?? dep.startBlock)
+  while (from <= head) {
+    const spans = []
+    for (let a = from; a <= head && spans.length < 2; a += CHUNK) spans.push([a, a + CHUNK - 1n < head ? a + CHUNK - 1n : head])
+    const logs = (await Promise.all(spans.map(([fromBlock, toBlock]) => client.getLogs({ address: [dep.flywheel, dep.launchpad], events: [cycleEvent, launchedEvent], fromBlock, toBlock })))).flat()
+    const rows = []
+    for (const l of logs) rows.push([l, Number((await client.getBlock({ blockNumber: l.blockNumber })).timestamp)])
+    db.exec('BEGIN')
+    try {
+      for (const [{ eventName, args: a, ...l }, ts] of rows) {
+        if (eventName === 'Cycle') db.prepare('INSERT OR REPLACE INTO cycles VALUES(?,?,?,?,?,?,?)').run(Number(a.id), ts, l.transactionHash, num(a.buyback), num(a.burned), num(a.toHolders), num(a.toTreasury))
+        else db.prepare('INSERT OR REPLACE INTO launches VALUES(?,?,?,?,?,?,?)').run(lower(a.token), Number(l.blockNumber), ts, l.transactionHash, lower(a.creator), a.name, a.symbol)
+      }
+      from = spans.at(-1)[1] + 1n
+      q.set.run('extras', String(from))
+      db.exec('COMMIT')
+    } catch (e) { db.exec('ROLLBACK'); throw e }
+  }
+}
+async function loopExtras() {
+  try { await stepExtras() } catch (e) { console.error(new Date().toISOString(), 'extras', e.shortMessage ?? e.message) }
+  setTimeout(loopExtras, POLL * 2)
+}
 async function loop() {
   try { await step() } catch (e) { console.error(new Date().toISOString(), e.shortMessage ?? e.message) }
   setTimeout(loop, POLL)
@@ -139,6 +170,18 @@ const routes = {
     }
     return out.slice(-1000)
   },
+  flywheel() {
+    const all = db.prepare('SELECT id, ts, tx, buyback, burned, holders, treasury FROM cycles ORDER BY id').all()
+    let sum = 0
+    return { runs: all.slice(-50).reverse(), burned: all.map((r) => [r.ts, (sum += r.burned)]).slice(-2000) }
+  },
+  feed() {
+    const trades = db.prepare(`SELECT t.ts, t.tx, t.idx, t.token, t.trader, t.buy, t.okb, t.tokens, l.symbol, c.id run FROM trades t
+      JOIN launches l ON l.token=t.token LEFT JOIN cycles c ON c.tx=t.tx ORDER BY t.block DESC, t.idx DESC LIMIT 40`).all()
+    return trades.map(({ run, ...t }) => ({ kind: run ? 'burn' : t.buy ? 'buy' : 'sell', ...t }))
+      .concat(db.prepare("SELECT 'launch' kind, ts, tx, 0 idx, token, creator trader, 0 buy, 0 okb, 0 tokens, symbol FROM launches ORDER BY block DESC LIMIT 5").all())
+      .sort((a, b) => b.ts - a.ts).slice(0, 40)
+  },
   health: () => ({ ok: true, nextBlock: q.get.get('next')?.v ?? null, durable, flywheel: robot?.state ?? null }),
 }
 http.createServer((req, res) => {
@@ -150,6 +193,6 @@ http.createServer((req, res) => {
   try { res.end(JSON.stringify(ok ? routes[name](lower(arg), url) : { error: 'not found' })) }
   catch (e) { console.error(e); res.end('{"error":"internal"}') }
 }).listen(PORT, () => console.log(`indexer on :${PORT}, chain ${dep.chainId}`))
-usd(); setInterval(usd, 60_000); loop(); robot?.start()
+usd(); setInterval(usd, 60_000); loop(); loopExtras(); robot?.start()
 // Node ignores SIGTERM when it is a container's main process, so stop on it here.
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { db.close(); process.exit(0) })
