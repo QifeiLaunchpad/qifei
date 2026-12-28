@@ -32,7 +32,7 @@ export const chain = defineChain({
   blockExplorers: { default: { name: 'OKLink', url: EXPLORER } },
 })
 /** The guard being tried out on mainnet. It owns nothing until the launchpad and flywheel are handed to it. */
-export const TRIAL = { guard: '0xf01c19f4fdB54cBafc9930B452e4B15855D34c57', tx: '0x89405b79773f926ec9b5b0b6501b5a7d472b1adf3583232c15e526712724431c' }
+export const TRIAL = { guard: '0x18f15Dea86CefF00b29824ef5A90ff65c064D12d', tx: '0x0a150da8c81af3fe580a0fb09ab2be2fce18c0b5717617aa8c2541c3eaf641f5' }
 /** Our own token. */
 export const OFFICIAL = '0x3da7aa8c3f5F74d63d3537Dc449E5cFe01637B38'
 export const isOfficial = (a: string) => a.toLowerCase() === OFFICIAL.toLowerCase()
