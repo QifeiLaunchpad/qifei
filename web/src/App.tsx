@@ -17,7 +17,7 @@ import { Docs } from './pages/Docs'
 const TokenPage = lazy(() => import('./pages/Token'))
 const Guard = lazy(() => import('./pages/Guard'))
 
-const NAV = [['/explore', 'Explore', '浏览'], ['/launch', 'Launch', '发币'], ['/flywheel', 'Flywheel', '飞轮'], ['/portfolio', 'Portfolio', '资产'], ['/docs', 'Docs', '文档']]
+const NAV = [['/explore', 'Explore', '浏览'], ['/launch', 'Launch', '发币'], ['/flywheel', 'Flywheel', '飞轮'], ['/portfolio', 'Portfolio', '资产'], ['/guard', 'Quantum', '量子'], ['/docs', 'Docs', '文档']]
 
 export function App() {
   const tr = useTr()
