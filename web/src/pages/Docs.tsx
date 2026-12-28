@@ -23,8 +23,8 @@ export function Docs() {
       `The base fee goes to the flywheel: 50% buys ${T} and burns it, 30% goes to ${T} holders, and 20% goes to the treasury. The split is written into the contract. A keeper wallet runs it, because an open call would let bots profit from the buyback.`], [
       `基础费进入飞轮：50% 用于回购并销毁 ${T}，30% 分给 ${T} 持有者，20% 归入金库。该比例写死在合约中。飞轮由专用的 keeper 钱包执行，因为若任何人都能调用，机器人就可能从回购中套利。`])],
     ['control', tr('Who controls what', '权限说明'), tr([
-      'The team can change the opening price for future launches, the treasury address and the keeper. It can choose the flywheel token once. It cannot touch launched tokens, their fees, their liquidity, or OKB owed to holders and creators.'], [
-      '团队可以更改今后发币的开盘价、金库地址和 keeper，并且只能设置一次飞轮代币。团队无法触碰已发行的代币、其费率、流动性，以及应付给持有者和创建者的 OKB。'])],
+      'The team can change the opening price for future launches, the treasury address and the keeper. Each change needs two approvals: the owner wallet and a quantum-safe ML-DSA-65 signature. The flywheel token is permanent. The team cannot touch launched tokens, their fees, their liquidity, or OKB owed to holders and creators.'], [
+      '团队可以更改今后发币的开盘价、金库地址和 keeper，每次更改都需要双重授权：所有者钱包，加上一份抗量子的 ML-DSA-65 签名。飞轮代币已永久固定。团队无法触碰已发行的代币、其费率、流动性，以及应付给持有者和创建者的 OKB。'])],
     ['risks', tr('Risks', '风险'), tr([
       'Anyone can launch a token, with any name and picture. A listing is not an endorsement. Prices can fall to almost nothing within minutes, and early buyers can sell on later ones. Contracts can contain bugs. Nothing here is financial advice.'], [
       '任何人都可以用任意名称和图片发币，在此展示不代表我们认可。价格可能在几分钟内几乎归零，早期买家也可能向后来者抛售。合约可能存在漏洞。本站内容均不构成投资建议。'])],

@@ -92,7 +92,11 @@ X Layer，链 ID 196：
 
 8. 使用 keeper 钱包（初始为部署钱包）在“飞轮”页面运行飞轮。
 
-部署完成后，请使用 `transferOwnership` 将 `Launchpad` 和 `Flywheel` 的所有权转移到多签钱包。
+部署完成后，请使用 `transferOwnership` 将 `Launchpad` 和 `Flywheel` 的所有权转移到多签钱包或 `QuantumGuard`。
+
+## 抗量子守护合约
+
+在 X Layer 上，两个合约均归 [`QuantumGuard`](contracts/src/QuantumGuard.sol) 所有，地址为 `0x18f15Dea86CefF00b29824ef5A90ff65c064D12d`。每次更改设置都需要所有者钱包和一份 ML-DSA-65（FIPS 204）签名。量子密钥丢失后可在 14 天后更换，而量子密钥可以阻止该操作。它只保护平台设置，不保护用户钱包或 X Layer，且尚未经过审计。
 
 ## 修改品牌
 

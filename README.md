@@ -92,7 +92,11 @@ You need [Foundry](https://getfoundry.sh), Node 22.13+ and a wallet with OKB for
 
 8. Run the flywheel from the Flywheel page with the keeper wallet, which is the deployer at first.
 
-After deploying, move ownership of `Launchpad` and `Flywheel` to a multisig with `transferOwnership`.
+After deploying, move ownership of `Launchpad` and `Flywheel` with `transferOwnership`, to a multisig or to `QuantumGuard`.
+
+## Quantum-safe guard
+
+On X Layer both contracts belong to [`QuantumGuard`](contracts/src/QuantumGuard.sol) at `0x18f15Dea86CefF00b29824ef5A90ff65c064D12d`. Every settings change needs the owner wallet and an ML-DSA-65 (FIPS 204) signature. A lost quantum key can be replaced after 14 days, and the quantum key can stop that. It protects platform settings only, not users' wallets or X Layer. It has not been audited.
 
 ## Change the branding
 

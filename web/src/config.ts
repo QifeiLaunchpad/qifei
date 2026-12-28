@@ -31,8 +31,8 @@ export const chain = defineChain({
   rpcUrls: { default: { http: [RPC] } },
   blockExplorers: { default: { name: 'OKLink', url: EXPLORER } },
 })
-/** The guard being tried out on mainnet. It owns nothing until the launchpad and flywheel are handed to it. */
-export const TRIAL = { guard: '0x18f15Dea86CefF00b29824ef5A90ff65c064D12d', tx: '0x0a150da8c81af3fe580a0fb09ab2be2fce18c0b5717617aa8c2541c3eaf641f5' }
+/** Handover to the quantum-safe guard, then a change signed with both keys, for each contract. */
+export const PROOF = { flywheel: '0x1925ba1207e81d81a004b34a3469b6e88bd2320d85885f92764c12046a8f3474', launchpad: '0xc71939169d695784b312a4f677020bc01ba86d5c6387e60db1224444ba12c683' }
 /** Our own token. */
 export const OFFICIAL = '0x3da7aa8c3f5F74d63d3537Dc449E5cFe01637B38'
 export const isOfficial = (a: string) => a.toLowerCase() === OFFICIAL.toLowerCase()
